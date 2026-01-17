@@ -24,7 +24,19 @@ h2 {
 }
 
 .coluna-00 .content .atual {
-  background-color: rgba(24, 23, 22, 0.3)
+  background-image: url("../../../../../assets/galeria/edao-linha-tempo.jpg")!important;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  h4,h3 {
+    color: #fff;
+    padding: 0px;
+    top: -170px;
+    background-color: rgba(24, 23, 22, 0.3);
+    margin: 190px 0px;
+    text-align: center;
+    font-weight: bold;
+  }
 }
 
 /* linha 08 */
