@@ -10,7 +10,9 @@ import copy from 'copy-to-clipboard';
 })
 export class ContribuaComponent {
 
+  chavePix = "iunidavilacarrao@gmail.com";
+
   copiarTexto() {
-    copy('05.552.672.0001-80');
+    copy(this.chavePix);
   }
 }

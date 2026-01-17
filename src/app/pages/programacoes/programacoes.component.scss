@@ -21,12 +21,8 @@
   .domingo {
     background-image: url("./../../../assets/programacao/domingo.jpg")!important;
   }
-  .festecristo {
-    background-image: url("./../../../assets/programacao/festecristo.png")!important;
-  }
-  .teens {
-    background-image: url("./../../../assets/ministerios/teens.png")!important;
-    background-position: top !important;
+  .semana-oracao {
+    background-image: url("./../../../assets/ministerios/semana-oracao.png")!important;
   }
   .card {
     display: flex;
@@ -39,7 +35,7 @@
     background-size: cover;
     border-radius: 15px;
     .transparencia {
-      background-color: rgba(24, 23, 22, 0.6); 
+      background-color: rgba(24, 23, 22, 0.3); 
       padding: 20px;
       border-radius: 15px;
       h2 {
