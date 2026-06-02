@@ -8,37 +8,68 @@
     white-space: nowrap;
     h2 {
       font-size: 4rem;
-      text-shadow:
-        1px 1px 0px #d33f3e,
-        -1px 1px 0px #d33f3e,
-        -1px -1px 0px #d33f3e,
-        1px -1px 0px #d33f3e;
-      color: #f3f3f3;
+      // text-shadow:
+      //   1px 1px 0px #d33f3e,
+      //   -1px 1px 0px #d33f3e,
+      //   -1px -1px 0px #d33f3e,
+      //   1px -1px 0px #d33f3e;
+      // color: #f3f3f3;
       font-weight: bolder;
-      line-height: 49px;
+      // line-height: 49px;
     }
     h3 {
       font-size: 4rem;
       font-weight: 700;
-      margin-left: 20px;
-      margin-top: -10px;
-      margin-bottom: 60px;
-      line-height: 30px;
+      // margin-left: 20px;
+      // margin-top: -10px;
+      // margin-bottom: 60px;
+      // line-height: 30px;
     }
   }
   a {
     text-decoration: none;
   }
+
   .item1 {
-    background-image: url("./../../../../../assets/nino-ajuelhado.png");
-  }
-  .item2 {
     background-image: url("./../../../../../assets/ministerios/semana-oracao.png");
+  }
+  
+  .item2 {
+    background-image: url("./../../../../../assets/nino-ajuelhado.png");
   }
 
   .item3 {
     background-image: url("./../../../../../assets/domingo-culto.png");
   }
+
+  .item4 {
+    background-image: url("./../../../../../assets/programacao/biblia-maos.png");
+  }
+
+  .item5 {
+    background-image: url("./../../../../../assets/quem-somos.png");
+  }
+
+  // .item1 {
+  //   background-image: url("./../../../../../assets/nino-ajuelhado.png");
+  // }
+
+  // .item2 {
+  //   background-image: url("./../../../../../assets/domingo-culto.png");
+  // }
+
+  // .item3 {
+  //   background-image: url("./../../../../../assets/galeria/vigilia-biel.png");
+  // }
+
+  // .item4 {
+  //   background-image: url("./../../../../../assets/programacao/biblia-maos.png");
+  // }
+
+  // .item5 {
+  //   background-image: url("./../../../../../assets/quem-somos.png");
+  // }
+
 
   &__capa {
     background-position: center center;
@@ -114,15 +145,15 @@
   .avisos {
     padding: 30px 0;
     &__titulos {
+      text-align: center;
       white-space: inherit;
       h2 {
-        font-size: 2rem;
+        font-size: 1.6rem;
         line-height: 30px;
       }
       h3 {
         text-align: center;
-        font-size: 2.5rem;
-        margin-bottom: 30px;
+        font-size: 2rem;
         line-height: 30px;
       }
     }

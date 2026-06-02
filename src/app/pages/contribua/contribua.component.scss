@@ -22,7 +22,7 @@
     justify-content: space-between;
     padding: 30px 0;
     .pix {
-      width: 48%;
+      width: 100%;
       background: linear-gradient(90deg, rgb(248, 139, 70) 0%, rgb(228, 101, 66) 50%, rgb(210, 62, 62) 100%);
       display: flex;
       justify-content: center;
@@ -85,8 +85,8 @@
       .pix {
         width: 100%;
         .copiar-pix {
-          span {
-            font-size: 1.4rem;
+          span, button {
+            font-size: 1rem;
           }
         }
       }

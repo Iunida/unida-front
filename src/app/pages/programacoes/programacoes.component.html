@@ -1,11 +1,11 @@
 <section>
-  <div class="titulo-programacao">
+  <!-- <div class="titulo-programacao">
     <div class="container">
       <h1>{{ idiomaEN() ? 'Unida Programming' : 'Programação Unida' }}</h1>
     </div>
-  </div>
+  </div> -->
 
-  <div class="programacao container">
+  <!-- <div class="programacao container">
     <div class="segunda card">
       <div class="transparencia">
         <h2>{{ idiomaEN() ? 'Monday' : 'Segunda-feira' }}</h2>
@@ -59,6 +59,11 @@
       </div>
     </div>
 
-  </div>
+  </div> -->
+
+
+  <app-principais-programacoes [idiomaEN]="idiomaEN()"/>
 
 </section>
+
+
