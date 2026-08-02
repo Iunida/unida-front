@@ -34,10 +34,12 @@ h2 {
   background: $cor-branca;
   box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
 
-  &:hover {
-    box-shadow: 0 6px 16px rgba(0, 0, 0, .1);
-    transform: translateX(4px);
-    border-color: transparent;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .1);
+      transform: translateX(4px);
+      border-color: transparent;
+    }
   }
 
   &::before {

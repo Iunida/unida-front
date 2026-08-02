@@ -165,9 +165,11 @@
   box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
   transition: all .3s;
 
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 26px rgba(0, 0, 0, .12);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, .12);
+    }
   }
 
   &--proximo {
