@@ -1,14 +1,16 @@
+@import "./../../../styles/variables.scss";
+
 footer {
   padding: 10px;
-  background: linear-gradient(90deg, rgba(248,139,70,1) 0%, rgba(228,101,66,1) 35%, rgba(210,62,62,1) 100%);
+  background: $cor-degrade;
   p, a {
     margin: 0;
     padding: 0;
-    color: #fff;
+    color: $cor-branca;
   }
 }
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: $bp-mobile) {
   .responsivo {
     flex-direction: column;
     padding: 10px 0;

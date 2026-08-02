@@ -1,62 +1,33 @@
 @import "./../../../../styles/variables.scss";
 
-
 .img-style {
-    margin-left: auto;
-    margin-right: auto;
-    width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
 }
 
 .carousel {
-    overflow: hidden;
-    .slideshow-container-adoracao {
-        display: flex;
-        justify-content: center;
-        h1 {
-            font-size: 5rem;
-            border-radius: 10px;
-            color: $cor-branca;
-            background-color: $fundo-preto-transparencia;
-            padding: 10px;
-            text-align: center;
-        }    
-        .texto {
-            h2 {
-                font-weight: 800;
-                font-size: 4rem;
-                margin-bottom: 10px;
-                text-align: center;
-            }
-        }
+  overflow: hidden;
+  padding: 50px 0 60px;
+
+  &__titulo {
+    text-align: center;
+    margin-bottom: 30px;
+
+    h2 {
+      font-size: 2.4rem;
+      font-weight: bolder;
     }
+  }
+
+  &__cta {
+    text-align: center;
+    margin-top: 30px;
+  }
 }
 
-
-.animation {
-    -webkit-animation: slide-left 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-    animation: slide-left 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-}
-
-@-webkit-keyframes slide-left {
-    0% {
-        -webkit-transform: translateX(500px);
-        transform: translateX(500px);
-    }
-
-    100% {
-        -webkit-transform: translateX(0);
-        transform: translateX(0);
-    }
-}
-
-@keyframes slide-left {
-    0% {
-        -webkit-transform: translateX(500px);
-        transform: translateX(500px);
-    }
-
-    100% {
-        -webkit-transform: translateX(0);
-        transform: translateX(0);
-    }
+@media screen and (max-width: $bp-mobile) {
+  .carousel__titulo h2 {
+    font-size: 1.8rem;
+  }
 }

@@ -1,78 +1,95 @@
-/* linha 02 */
+@import "./../../../../styles/variables.scss";
+
 h2 {
-  font-size: 2.5rem;
-  text-shadow: 1px 1px 0px #D33F3E, -1px 1px 0px #D33F3E, -1px -1px 0px #D33F3E, 1px -1px 0px #D33F3E;
-  color: #fff;
+  font-size: 2rem;
   font-weight: bolder;
+  color: $cor-destaque;
   margin-bottom: 32px;
 }
 
 
 .coluna-00 .content {
-  padding: 0 30px;
-  border-left: solid 2px #bababa;
-}
-
-/* linha 07 */
-.coluna-00 .content .box {
   position: relative;
-  padding: 10px;
-  border: solid 1px #eaeaea;
-  cursor: pointer;
-  transition: all 0.4s;
-  margin-bottom: 10px;
-}
+  padding: 0 0 0 30px;
 
-.coluna-00 .content .atual {
-  background-image: url("../../../../../assets/galeria/edao-linha-tempo.jpg")!important;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  h4,h3 {
-    color: #fff;
-    padding: 0px;
-    top: -170px;
-    background-color: rgba(24, 23, 22, 0.3);
-    margin: 190px 0px;
-    text-align: center;
-    font-weight: bold;
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: $cor-degrade;
   }
 }
 
-/* linha 08 */
-.coluna-00 .content .box:hover {
-  box-shadow: 0px 3px 12px 0px #ccc;
-  border: solid 1px transparent;
+.coluna-00 .content .box {
+  position: relative;
+  padding: 14px 18px;
+  border-radius: 8px;
+  border: solid 1px #eaeaea;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 12px;
+  background: $cor-branca;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+
+  &:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .1);
+    transform: translateX(4px);
+    border-color: transparent;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    right: calc(100% + 23px);
+    top: 18px;
+    background-color: $cor-destaque;
+    border: solid 2px $cor-branca;
+    box-shadow: 0 0 0 2px $cor-destaque;
+  }
 }
 
-/* linha 09 */
-.coluna-00 .content .box::before {
-  content: '';
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  right: calc(100% + 24px);
-  top: 0;
-  background-color: #D33F3F;
-  border: solid 2px #fff;
+.coluna-00 .content .atual {
+  border-color: $cor-destaque;
+  background: linear-gradient(135deg, rgba(248, 139, 70, .07), rgba(210, 62, 62, .07));
+
+  &::before {
+    background: $cor-degrade;
+  }
+
+  .badge {
+    display: inline-block;
+    background: $cor-degrade;
+    color: $cor-branca;
+    font-size: .7rem;
+    font-weight: bold;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
 }
 
-/* linha 10 */
 .box h4 {
   position: relative;
-  color: #D33F3F;
+  color: $cor-destaque;
   font-weight: 600;
+  font-size: 15px;
 }
 
-/* linha 11 */
 .box h3 {
   font-size: 18px;
-  padding: 10px 0 6px;
+  padding: 4px 0 0;
   color: #313b44;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: $bp-tablet) {
   h2 {
     font-size: 2rem;
     text-align: center;
@@ -87,7 +104,7 @@ h2 {
         color: #000;
       }
       h4 {
-        color: #D33F3F;
+        color: $cor-destaque;
         font-weight: bold;
       }
     }

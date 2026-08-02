@@ -1,3 +1,50 @@
+<section class="contato-info">
+  <div class="container">
+
+    <div class="titulo-contato">
+      <h1 class="texto-gradiente">{{ idiomaEN() ? 'Contact' : 'Contato' }}</h1>
+      <span class="titulo-contato__contagem">{{ idiomaEN() ? 'Ways to reach us' : 'Formas de contato' }}</span>
+    </div>
+
+    <div class="contato-info__grid">
+      <a class="info-card" href="https://www.google.com/maps/place/Igreja+Unida+De+Vila+Carrao/@-23.5453405,-46.535092,20z/data=!4m6!3m5!1s0x94ce5e0cc4ed43f1:0xbec154370d7246f6!8m2!3d-23.5453891!4d-46.5347916!16s%2Fg%2F1wh4g_12?entry=ttu&g_ep=EgoyMDI0MTAyMS4xIKXMDSoASAFQAw%3D%3D" target="_blank">
+        <i class="bi bi-geo-alt-fill"></i>
+        <span>
+          <span class="info-card__label">{{ idiomaEN() ? 'Address' : 'Endereço' }}</span>
+          <span class="info-card__valor">Rua Gaspar de Lemos, 496 - São Paulo SP</span>
+        </span>
+      </a>
+
+      <a class="info-card" href="https://api.whatsapp.com/send?phone=5511945308006" target="_blank">
+        <i class="bi bi-whatsapp"></i>
+        <span>
+          <span class="info-card__label">WhatsApp</span>
+          <span class="info-card__valor">11 94530-8006</span>
+        </span>
+      </a>
+
+      <div class="info-card">
+        <i class="bi bi-share-fill"></i>
+        <span>
+          <span class="info-card__label">{{ idiomaEN() ? 'Social Media' : 'Redes Sociais' }}</span>
+          <span class="info-card__redes">
+            <a href="https://www.instagram.com/iunidavilacarrao/" target="_blank"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.facebook.com/iunidavilacarrao" target="_blank"><i class="bi bi-facebook"></i></a>
+          </span>
+        </span>
+      </div>
+
+      <div class="info-card">
+        <i class="bi bi-clock-fill"></i>
+        <span>
+          <span class="info-card__label">{{ idiomaEN() ? 'Service Time' : 'Horário de Culto' }}</span>
+          <span class="info-card__valor">{{ idiomaEN() ? 'Sunday, 10:30 AM' : 'Domingo, 10h30' }}</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="fale-conosco">
   <app-contato-campos [idiomaEN]="idiomaEN()"/>
  </section>

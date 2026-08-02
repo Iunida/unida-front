@@ -1,16 +1,51 @@
+@import "./../../../../styles/variables.scss";
+
 .nossa-historia {
   h2 {
-    font-size: 2.5rem;
-    text-shadow: 1px 1px 0px #D33F3E, -1px 1px 0px #D33F3E, -1px -1px 0px #D33F3E, 1px -1px 0px #D33F3E;
-    color: #fff;
+    font-size: 2rem;
     font-weight: bolder;
+    color: $cor-destaque;
     margin-bottom: 32px;
+  }
+
+  .marco {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 22px;
+
+    .ano {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 16px;
+      border-radius: 20px;
+      background: $cor-degrade;
+      color: $cor-branca;
+      font-weight: bold;
+      font-size: .85rem;
+    }
+
+    p {
+      margin-bottom: 10px;
+      line-height: 1.6;
+      color: #313b44;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
   }
 }
 
-.miniatura {
-  img {
-    width: 100%;
-    margin-bottom: 30px;
+@media screen and (max-width: $bp-tablet) {
+  .nossa-historia .marco {
+    flex-direction: column;
+    gap: 8px;
+
+    .ano {
+      width: fit-content;
+    }
   }
 }

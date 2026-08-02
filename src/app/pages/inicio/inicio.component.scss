@@ -1,18 +1,15 @@
 @import "./../../../app/styles/variables.scss";
+@import "./../../../app/styles/mixins";
 
 .fale-conosco {
+  @include hero-background;
   background-image: url('./../../../assets/frente-unida.png');
-  position: relative;
   background-position: top;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
   height: 60vh;
 }
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: $bp-mobile) {
   .fale-conosco {
-    background-attachment: scroll;
     height: 80vh;
   }
 }

@@ -1,19 +1,18 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, Renderer2 } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SlickCarouselModule } from 'ngx-slick-carousel';
 
 @Component({
   selector: 'app-adoracao-comunhao-missao',
   standalone: true,
-  imports: [CommonModule, SlickCarouselModule],
+  imports: [CommonModule, SlickCarouselModule, RouterLink],
   templateUrl: './adoracao-comunhao-missao.component.html',
   styleUrl: './adoracao-comunhao-missao.component.scss'
 })
-export class AdoracaoComunhaoMissaoComponent implements OnInit {
+export class AdoracaoComunhaoMissaoComponent {
+  @Input() idiomaEN: boolean = false;
 
-  readonly renderer = inject(Renderer2);
-  slideIndex = 0;
-  
   slides = [
     { img: "/assets/galeria/eder-quadriculado.jpg" },
     { img: "/assets/galeria/katia.jpg" },
@@ -33,7 +32,7 @@ export class AdoracaoComunhaoMissaoComponent implements OnInit {
     { img: "/assets/galeria/sueli.jpg" },
   ];
   slideConfig = {
-    "slidesToShow": 4, 
+    "slidesToShow": 4,
     "slidesToScroll": 1,
     "autoplay": true,
     "autoplaySpeed": 2000,
@@ -45,33 +44,10 @@ export class AdoracaoComunhaoMissaoComponent implements OnInit {
         "settings": {
           "arrows": true,
           "infinite": true,
-          "slidesToShow": 1, 
+          "slidesToShow": 1,
           "slidesToScroll": 1,
         }
       }
     ]
   };
-
-  ngOnInit(): void {
-    // this.showSlides();
-  }
-
-  showSlides() {
-    let slides = document.getElementsByClassName('texto');
-
-    for (let i = 0; i < slides.length; i++) {
-      this.renderer.setStyle(slides[i], 'display', 'none')
-      this.renderer.removeClass(slides[i], 'animation');
-    }
-    this.slideIndex++;
-    if (this.slideIndex > slides.length) { this.slideIndex = 1 }
-
-    this.renderer.setStyle(slides[this.slideIndex - 1], 'display', 'block');
-    this.renderer.addClass(slides[this.slideIndex - 1], 'animation');
-    setTimeout(() => {
-      if (window.location.pathname === "/") {
-        this.showSlides();
-      }
-    }, 2000);
-  }
 }

@@ -1,68 +1,29 @@
-<section class="avisos" >
+<section class="avisos">
   <div class="container">
-   <div class="avisos__titulos">
-     <h3>{{ idiomaEN ? 'Stay in the know' : 'Fique por dentro' }}</h3>
-     <h2>{{ idiomaEN ? 'of the main programs in May' : 'das principais programações de Maio' }}</h2>
-   </div>
-
-   <a href="https://www.youtube.com/@iunidatv2281/streams" target="_blank"
-   class="d-flex justify-content-between"
-   style="cursor: pointer;"
-   >
-    <div class="avisos__capa item1">
-      <div class="avisos__capa__conteudo">
-        <h2>{{ idiomaEN ? 'Monday, at 8 am' : 'Segunda-feira, às 8h' }}</h2>
-        <p>
-          <i class="bi bi bi-check-all"></i>
-          {{ idiomaEN ? 'Meeting with God' : 'Encontro com Deus' }}
-        </p>
-      </div>
+    <div class="avisos__titulos">
+      <h3>{{ idiomaEN ? 'Stay in the know' : 'Fique por dentro' }}</h3>
+      <h2>{{ idiomaEN ? 'about the main programs in ' + mesAtual : 'das principais programações de ' + mesAtual }}</h2>
+      <span class="avisos__contagem">{{ totalEventosLabel }}</span>
     </div>
 
-
-    <div class="avisos__capa item2">
-      <div class="avisos__capa__conteudo">
-        <h2>{{ idiomaEN ? 'Thursday, at 8 PM' : 'Quinta-feira, às 20h'}}</h2>
-
-        <p>
-          <i class="bi bi-check-all"></i>
-          {{ idiomaEN ? 'Prayer Service' : 'Culto de Oração' }}
-        </p>
-      </div>
+    <div class="avisos__lista">
+      <ngx-slick-carousel class="agenda-carousel" #agendaCarousel="slick-carousel" [config]="slideConfig">
+        <div ngxSlickItem class="agenda-slide" *ngFor="let item of programacoes">
+          <div class="agenda-card" [class.agenda-card--proximo]="item === proximoEvento">
+            <span class="agenda-card__tag" *ngIf="item === proximoEvento">
+              {{ idiomaEN ? 'Next up' : 'Próximo evento' }}
+            </span>
+            <div class="agenda-card__icone"><i class="bi {{ item.icone }}"></i></div>
+            <span class="agenda-card__horario">{{ idiomaEN ? item.horarioEn : item.horarioPt }}</span>
+            <h2>{{ idiomaEN ? item.tituloEn : item.tituloPt }}</h2>
+          </div>
+        </div>
+      </ngx-slick-carousel>
     </div>
 
-    <div class="avisos__capa item3">
-      <div class="avisos__capa__conteudo">
-        <h2>{{ idiomaEN ? 'Sunday, at 10:30 AM' : 'Domingo, às 10h30' }}</h2>
-        <span></span>
-        <p>
-          <i class="bi bi-check-all"></i>
-          {{ idiomaEN ? 'Celebration Service' : 'Culto de Celebração' }}
-        </p>
-      </div>
-    </div>
-
-    <div class="avisos__capa item4">
-      <div class="avisos__capa__conteudo">
-        <h2>{{ idiomaEN ? 'Days 6 and 20, at 5 PM' : 'Dias 6 e 20, às 17h' }}</h2>
-        <span></span>
-        <p>
-          <i class="bi bi-check-all"></i>
-          {{ idiomaEN ? 'Bible Study' : 'Estudo Bíblico' }}
-        </p>
-      </div>
-    </div>
-
-    <div class="avisos__capa item5">
-      <div class="avisos__capa__conteudo">
-        <h2>{{ idiomaEN ? 'Day 20, at 7:30 PM' : 'Dia 20, às 19h30' }}</h2>
-        <span></span>
-        <p>
-          <i class="bi bi-check-all"></i>
-          {{ idiomaEN ? 'Hope (Youth Célula)' : 'Hope (Célula Jovem)' }}
-        </p>
-      </div>
-    </div>
-   </a>
+    <a class="avisos__link" href="https://www.youtube.com/@iunidatv2281/streams" target="_blank">
+      {{ idiomaEN ? 'Watch live on YouTube' : 'Assista ao vivo no YouTube' }}
+      <i class="bi bi-youtube"></i>
+    </a>
   </div>
- </section>
+</section>

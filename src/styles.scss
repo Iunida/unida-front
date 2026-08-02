@@ -26,3 +26,20 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+.btn-gradiente {
+  background: $cor-degrade;
+  color: $cor-branca;
+  padding: 15px 30px;
+  border: solid 1px $cor-branca;
+  border-radius: 4px;
+  transition: all 0.3s;
+  display: inline-block;
+
+  &:hover {
+    color: $cor-preta;
+    border: none;
+    transform: translate(0, -4px);
+    box-shadow: 0 4px 7px 0 rgba(0, 0, 0, 0.2);
+  }
+}

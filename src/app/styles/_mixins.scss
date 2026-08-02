@@ -1,0 +1,23 @@
+@import "./variables.scss";
+
+@mixin titulo-destaque($size: 2.5rem) {
+  font-size: $size;
+  text-shadow: 1px 1px 0px $cor-destaque, -1px 1px 0px $cor-destaque, -1px -1px 0px $cor-destaque, 1px -1px 0px $cor-destaque;
+  color: $cor-branca;
+  font-weight: bolder;
+}
+
+@mixin overlay($alpha: .3) {
+  background-color: rgba(24, 23, 22, $alpha);
+}
+
+@mixin hero-background($bp: $bp-mobile) {
+  position: relative;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+
+  @media screen and (max-width: $bp) {
+    background-attachment: scroll;
+  }
+}

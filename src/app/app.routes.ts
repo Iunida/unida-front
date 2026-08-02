@@ -7,8 +7,13 @@ import { ValoresComponent } from './pages/valores/valores.component';
 import { ContatoComponent } from './pages/contato/contato.component';
 import { MinisteriosComponent } from './pages/ministerios/ministerios.component';
 import { ProgramacoesComponent } from './pages/programacoes/programacoes.component';
+import { GaleriaComponent } from './pages/galeria/galeria.component';
 
 export const routes: Routes = [
+  {
+    path: "galeria",
+    component: GaleriaComponent
+  },
   {
     path: "",
     component: InicioComponent

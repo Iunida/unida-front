@@ -1,44 +1,22 @@
-<section>
-  <div class="container">
-    <div class="titulo">
-      <h1>{{ idiomaEN() ? 'Ministries' : 'Ministérios' }}</h1>
-    </div>
-    <div class="ministerios">
-      <div class="foto">
-        <h2>{{ idiomaEN() ? 'Pastoral Team – Pastors, Elders, and Evangelists' : 'Equipe Pastoral – Pastores, Presbíteros e Evangelistas' }}</h2>
-      </div>
-      <div class="foto">
-        <h2>{{ idiomaEN() ? 'Diaconate – Welcoming / Social Action / Chaplaincy' : 'Diaconia – Acolhimento / Ação Social / Capelania' }}</h2>
-      </div>
-      <div class="foto">
-        <h2>{{ idiomaEN() ? 'social media' : 'Mídias' }}</h2>
-      </div>
-      <div class="foto">
-        <h2>{{ idiomaEN() ? 'Praise' : 'Louvor' }}</h2>
-      </div>
-      <div class="foto">
-        <h2>{{ idiomaEN() ? 'Childrens - Happiness Group' : 'Infantil – Galera da Alegria' }}</h2>
-      </div>
-      <div class="foto">
-        <h2>{{ idiomaEN() ? 'Teens' : 'Teens' }}</h2>
-      </div>
-      <div class="foto">
-        <h2>{{ idiomaEN() ? 'Young' : 'Jovens' }}</h2>
-      </div>
-      <div class="foto">
-        <h2>{{ idiomaEN() ? 'Golden Generation' : 'Geração de Ouro' }}</h2>
-      </div>
-      <div class="foto">
-        <h2>{{ idiomaEN() ? 'Events' : 'Eventos' }}</h2>
-      </div>
-      <div class="foto">
-        <h2>{{ idiomaEN() ? 'Women' : 'Mulheres' }}</h2>
-      </div>
-      <div class="foto">
-        <h2>{{ idiomaEN() ? 'Men' : 'Homens' }}</h2>
-      </div>
+<section class="container">
+  <div class="titulo-ministerios">
+    <h1 class="texto-gradiente">{{ idiomaEN() ? 'Ministries' : 'Ministérios' }}</h1>
+    <span class="titulo-ministerios__contagem">{{ totalMinisteriosLabel }}</span>
+  </div>
 
-    </div>
-
+  <div class="ministerios">
+    @for (m of ministerios; track m.tituloPt) {
+      <div class="ministerio">
+        <div class="ministerio__icone"><i class="bi {{ m.icone }}"></i></div>
+        <h2>{{ idiomaEN() ? m.tituloEn : m.tituloPt }}</h2>
+        @if (m.descricaoPt) {
+          <p>{{ idiomaEN() ? m.descricaoEn : m.descricaoPt }}</p>
+        }
+        <button class="btn-gradiente" (click)="queroParticipar(m)">
+          <i class="bi bi-whatsapp"></i>
+          {{ idiomaEN() ? 'I want to join' : 'Quero fazer parte' }}
+        </button>
+      </div>
+    }
   </div>
 </section>

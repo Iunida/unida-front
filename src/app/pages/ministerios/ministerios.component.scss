@@ -1,45 +1,106 @@
-.titulo {
+@import "./../../styles/variables.scss";
+@import "./../../styles/mixins";
+
+.titulo-ministerios {
   text-align: center;
-  padding: 20px 0;
+  padding: 44px 0 6px;
+
   h1 {
-    font-size: 2.5rem;
-    text-shadow: 1px 1px 0px #D33F3E, -1px 1px 0px #D33F3E, -1px -1px 0px #D33F3E, 1px -1px 0px #D33F3E;
-    color: #fff;
+    font-size: 2.6rem;
     font-weight: bolder;
-    margin-bottom: 12px;
+  }
+
+  &__contagem {
+    display: inline-block;
+    margin-top: 14px;
+    background: $cor-fundo-claro;
+    color: $cor-destaque;
+    font-size: .9rem;
+    font-weight: bold;
+    padding: 6px 20px;
+    border-radius: 20px;
   }
 }
+
 .ministerios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+  padding: 30px 0 50px;
+}
+
+.ministerio {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 0 0 20px;
-  .foto {
+  flex-direction: column;
+  align-items: center;
+  background: $cor-branca;
+  border-radius: 12px;
+  padding: 32px 20px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+  transition: all .3s;
+
+  // Só aplica hover em dispositivos com mouse de verdade — evita o hover "grudar" no toque em telas sensíveis ao toque.
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, .12);
+
+      .ministerio__icone {
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  &__icone {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: $cor-degrade;
+    color: $cor-branca;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 49%;
-    text-align: center;
-    background-color: rgba(24, 23, 22, 0.1);
-    border-radius: 6px;
-    padding: 24px;
-    h2 {
-      font-size: 1.5rem;
-      color: #000;
+    font-size: 1.6rem;
+    margin: 0 auto 16px;
+    transition: transform .3s;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    color: #000;
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-size: .85rem;
+    color: #666;
+    margin-bottom: 18px;
+  }
+
+  .btn-gradiente {
+    margin-top: auto;
+    padding: 10px 20px;
+    font-size: .85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    i {
+      font-size: 1rem;
+    }
+
+    &:hover {
+      color: $cor-branca;
+      border: solid 1px $cor-branca;
+      transform: none;
+      box-shadow: none;
     }
   }
 }
 
-@media screen and (max-width: 768px) {
-  .ministerios {
-    display: block;
-    .foto {
-      width: 100%;
-      margin-bottom: 20px;
-      img {
-        height: auto;
-      }
-    }
+@media screen and (max-width: $bp-mobile) {
+  .titulo-ministerios h1 {
+    font-size: 1.8rem;
   }
 }

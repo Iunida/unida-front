@@ -1,3 +1,5 @@
+@import "./../../../../styles/variables.scss";
+
 .missao-visao-valores {
   display: flex;
   justify-content: center;
@@ -8,19 +10,19 @@
   .item {
     width: 350px;
     height: 350px;
-    background: #f3f3f3;
+    background: $cor-fundo-claro;
     padding: 20px;
     text-align: center;
     .icone {
       font-size: 2rem;
       font-weight: bolder;
-      color: #d23e3e;
+      color: $cor-destaque;
     }
     h2 {
       font-weight: bold;
       font-size: 1.5rem;
       margin-bottom: 20px;
-      color:#d3423d;
+      color: $cor-destaque;
     }
     img {
       width: 100%;
@@ -29,21 +31,6 @@
       border-radius: 50%;
       margin-bottom: 20px;
     }
-    .btn {
-      background: linear-gradient(90deg, rgba(248,139,70,1) 0%, rgba(228,101,66,1) 35%, rgba(210,62,62,1) 100%);
-      color: #fff;
-      padding: 15px 30px;
-      border: solid 1px #fff;
-      border-radius: 4px;
-      transition: all 0.3s;
-      &:hover {
-          color: #000;
-          border: none;
-          transform: translate(0, -4px);
-          box-shadow: 0 4px 7px 0 rgba(0, 0, 0, 0.2);
-      }
-    }
-
   }
   .item2 {
     margin-top: -50px;
@@ -52,7 +39,7 @@
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: $bp-tablet) {
   .missao-visao-valores {
     margin-top: -75px;
     .item {
@@ -61,7 +48,7 @@
   }
 }
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: $bp-mobile) {
   .missao-visao-valores {
     flex-direction: column;
     align-items: center;

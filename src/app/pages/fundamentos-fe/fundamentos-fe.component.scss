@@ -1,10 +1,9 @@
+@import "./../../styles/mixins";
+
 .fundamentos-fe {
   padding: 60px 0;
   h2 {
-    font-size: 2.5rem;
-    text-shadow: 1px 1px 0px #D33F3E, -1px 1px 0px #D33F3E, -1px -1px 0px #D33F3E, 1px -1px 0px #D33F3E;
-    color: #fff;
-    font-weight: bolder;
+    @include titulo-destaque;
     margin-bottom: 32px;
     text-align: center;
   }

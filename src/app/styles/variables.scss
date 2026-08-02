@@ -4,11 +4,21 @@
 $cor-primaria: #e7693a;
 $cor-inicio: #f88b37;
 $cor-fim: #d3423d;
-$cor-degrade: linear-gradient(90deg, rgba(248,139,55,1) 0%, rgba(211,66,61,1) 100%);
+$cor-destaque: #d3423d;
+$cor-degrade: linear-gradient(90deg, rgba(248,139,70,1) 0%, rgba(228,101,66,1) 35%, rgba(210,62,62,1) 100%);
 $cor-branca: #fff;
 $cor-preta: #000;
+$cor-fundo-claro: #f3f3f3;
 $fundo-preto-transparencia: rgba(24, 23, 22, .4);
+$overlay-leve: rgba(24, 23, 22, .1);
+$overlay-media: rgba(24, 23, 22, .3);
+$overlay-forte: rgba(24, 23, 22, .6);
 
 // Fontes
 $font-titulo: "Ubuntu", serif;
 $font-principal: "Maven Pro", sans-serif;
+
+// Breakpoints
+$bp-mobile: 700px;
+$bp-tablet: 768px;
+$bp-menu: 900px;

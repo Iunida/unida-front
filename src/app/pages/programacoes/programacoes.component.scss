@@ -1,75 +1,144 @@
+@import "./../../styles/variables.scss";
+@import "./../../styles/mixins";
+
 .titulo-programacao {
   text-align: center;
-  padding: 30px 0 0;
+  padding: 44px 0 6px;
+
   h1 {
-    font-size: 2.5rem;
-    text-shadow: 1px 1px 0px #D33F3E, -1px 1px 0px #D33F3E, -1px -1px 0px #D33F3E, 1px -1px 0px #D33F3E;
-    color: #fff;
+    font-size: 2.6rem;
     font-weight: bolder;
+  }
+
+  &__contagem {
+    display: inline-block;
+    margin-top: 14px;
+    background: $cor-fundo-claro;
+    color: $cor-destaque;
+    font-size: .9rem;
+    font-weight: bold;
+    padding: 6px 20px;
+    border-radius: 20px;
   }
 }
 
-.programacao {
+.timeline-programacao {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 30px 0 50px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 27px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: $cor-degrade;
+  }
+}
+
+.timeline-item {
+  position: relative;
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 40px;
-  padding: 30px 0px;
-  .segunda {
-    background-image: url("./../../../assets/programacao/biblia-maos.png")!important;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 24px;
+
+  &:last-child {
+    margin-bottom: 0;
   }
-  .domingo {
-    background-image: url("./../../../assets/programacao/domingo.jpg")!important;
-  }
-  .semana-oracao {
-    background-image: url("./../../../assets/ministerios/semana-oracao.png")!important;
-  }
-  .card {
+
+  &__icone {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: $cor-degrade;
+    color: $cor-branca;
     display: flex;
-    height: auto;  
-    background: #f3f3f3;
-    text-align: center;
-    width: calc((100% / 2) - 2rem);
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    border-radius: 15px;
-    .transparencia {
-      background-color: rgba(24, 23, 22, 0.3); 
-      padding: 20px;
-      border-radius: 15px;
-      h2 {
-      font-size: 42px;
-      color: #fff;
-      font-weight: bold;
-      }
-      ul {
-        list-style-type: none;
-        li {
-          padding: 20px 0;
-          font-size: 22px;
-          color: #fff;
-          .horario {
-            font-weight: 500;
-          }
-          span {
-            i {
-              margin-left: 6px;
-              color: #fff;
-            }
-          }
-        }
-      }
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 0 0 4px $cor-fundo-claro;
+  }
+
+  &__conteudo {
+    flex: 1;
+    background: $cor-branca;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    padding: 16px 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+    transition: all .3s;
+
+    &:hover {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
+      transform: translateX(4px);
+    }
+  }
+
+  &__horario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .8rem;
+    font-weight: bold;
+    color: $cor-destaque;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    margin-bottom: 4px;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+    color: #000;
+    font-weight: bold;
+  }
+
+  &--proximo {
+    .timeline-item__icone {
+      box-shadow: 0 0 0 4px $cor-fundo-claro, 0 0 0 7px $cor-destaque;
+    }
+
+    .timeline-item__conteudo {
+      border-color: $cor-destaque;
+      background: linear-gradient(135deg, rgba($cor-inicio, .07), rgba($cor-fim, .07));
     }
   }
 }
 
-@media screen and (max-width: 768px) {
-  .programacao {
-    flex-direction: column;
-    padding: 10px;
-    .card {
-      width: 100%;
+.tag-proximo {
+  display: inline-block;
+  background: $cor-degrade;
+  color: $cor-branca;
+  font-size: .6rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+@media screen and (max-width: $bp-mobile) {
+  .titulo-programacao h1 {
+    font-size: 1.8rem;
+  }
+
+  .timeline-programacao::before {
+    left: 19px;
+  }
+
+  .timeline-item {
+    gap: 12px;
+
+    &__icone {
+      width: 40px;
+      height: 40px;
+      font-size: 1rem;
     }
   }
 }

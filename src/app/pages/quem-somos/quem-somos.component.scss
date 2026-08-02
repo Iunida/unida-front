@@ -1,3 +1,26 @@
+@import "./../../styles/variables.scss";
+
+.titulo-quem-somos {
+  text-align: center;
+  padding: 44px 0 6px;
+
+  h1 {
+    font-size: 2.6rem;
+    font-weight: bolder;
+  }
+
+  &__contagem {
+    display: inline-block;
+    margin-top: 14px;
+    background: $cor-fundo-claro;
+    color: $cor-destaque;
+    font-size: .9rem;
+    font-weight: bold;
+    padding: 6px 20px;
+    border-radius: 20px;
+  }
+}
+
 .containerMain {
   width: 100%;
   padding: 35px 10%;
@@ -7,7 +30,13 @@
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: $bp-mobile) {
+  .titulo-quem-somos h1 {
+    font-size: 1.8rem;
+  }
+}
+
+@media screen and (max-width: $bp-tablet) {
   main.row {
     display: flex!important;
   }

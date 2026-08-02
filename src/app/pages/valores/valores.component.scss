@@ -1,26 +1,13 @@
+@import "./../../styles/mixins";
+
 .valores {
   padding: 60px 0;
   text-align: center;
   h2 {
-    font-size: 2.5rem;
-    text-shadow: 1px 1px 0px #D33F3E, -1px 1px 0px #D33F3E, -1px -1px 0px #D33F3E, 1px -1px 0px #D33F3E;
-    color: #fff;
-    font-weight: bolder;
+    @include titulo-destaque;
     margin-bottom: 12px;
   }
-  .btn {
+  .btn-gradiente {
     margin-top: 30px;
-    background: linear-gradient(90deg, rgba(248,139,70,1) 0%, rgba(228,101,66,1) 35%, rgba(210,62,62,1) 100%);
-    color: #fff;
-    padding: 15px 30px;
-    border: solid 1px #fff;
-    border-radius: 4px;
-    transition: all 0.3s;
-    &:hover {
-        color: #000;
-        border: none;
-        transform: translate(0, -4px);
-        box-shadow: 0 4px 7px 0 rgba(0, 0, 0, 0.2);
-    }
   }
 }

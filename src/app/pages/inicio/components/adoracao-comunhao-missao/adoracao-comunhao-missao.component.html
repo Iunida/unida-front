@@ -1,8 +1,15 @@
 <section class="carousel">
-      <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="slideConfig">
-            <div ngxSlickItem class="slide" *ngFor=" let slide of slides">
-                  <img src="{{ slide.img }}" alt="" class="img-style">
-            </div>
-      </ngx-slick-carousel>
+  <div class="carousel__titulo">
+    <h2>{{ idiomaEN ? 'Gallery' : 'Galeria' }}</h2>
+  </div>
 
+  <ngx-slick-carousel class="carousel__slick" #slickModal="slick-carousel" [config]="slideConfig">
+    <div ngxSlickItem class="slide" *ngFor=" let slide of slides">
+      <img src="{{ slide.img }}" alt="" class="img-style">
+    </div>
+  </ngx-slick-carousel>
+
+  <div class="carousel__cta">
+    <a routerLink="/galeria" class="btn-gradiente">{{ idiomaEN ? 'See gallery' : 'Ver galeria' }}</a>
+  </div>
 </section>

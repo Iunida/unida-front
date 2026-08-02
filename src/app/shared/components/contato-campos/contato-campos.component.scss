@@ -1,19 +1,18 @@
+@import "./../../../styles/variables.scss";
+@import "./../../../styles/mixins";
+
 .contact {
   display: flex;
   justify-content: center;
   height: 100%;
   align-items: center;
-  background-color: rgba(24, 23, 22, .3);
+  background-color: $overlay-media;
   &__title {
     display: flex;
     justify-content: center;
   }
   h2 {
-
-    font-size: 4rem;
-    text-shadow: 1px 1px 0px #D33F3E, -1px 1px 0px #D33F3E, -1px -1px 0px #D33F3E, 1px -1px 0px #D33F3E;
-    color: #fff;
-    font-weight: bolder;
+    @include titulo-destaque(4rem);
     line-height: 49px;
     margin-bottom: 40px;
   }
@@ -36,15 +35,15 @@
         display: flex;
         justify-content: center;
         &__btn {
-          background: linear-gradient(90deg, rgba(248,139,70,1) 0%, rgba(228,101,66,1) 35%, rgba(210,62,62,1) 100%);
-            color: #fff;
+          background: $cor-degrade;
+            color: $cor-branca;
             padding: 15px 30px;
-            border: solid 1px #fff;
+            border: solid 1px $cor-branca;
             border-radius: 4px;
             transition: all 0.3s;
             position: absolute;
             &:hover {
-                color: #000;
+                color: $cor-preta;
                 border: none;
                 transform: translate(0, -4px);
                 box-shadow: 0 4px 7px 0 rgba(0, 0, 0, 0.2);
@@ -83,7 +82,7 @@
 }
 
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: $bp-mobile) {
   .contact {
     &__title {
       h2 {

@@ -1,166 +1,276 @@
+@import "./../../../../styles/variables.scss";
+@import "./../../../../styles/mixins";
+
 .avisos {
-  background: #f3f3f3;
+  background: $cor-fundo-claro;
   padding: 60px;
+
   &__titulos {
     display: flex;
     flex-direction: column;
     align-items: center;
     white-space: nowrap;
+    margin-bottom: 36px;
+
     h2 {
       font-size: 4rem;
-      // text-shadow:
-      //   1px 1px 0px #d33f3e,
-      //   -1px 1px 0px #d33f3e,
-      //   -1px -1px 0px #d33f3e,
-      //   1px -1px 0px #d33f3e;
-      // color: #f3f3f3;
       font-weight: bolder;
-      // line-height: 49px;
     }
+
     h3 {
       font-size: 4rem;
       font-weight: 700;
-      // margin-left: 20px;
-      // margin-top: -10px;
-      // margin-bottom: 60px;
-      // line-height: 30px;
     }
   }
-  a {
+
+  &__contagem {
+    display: inline-block;
+    margin-top: 10px;
+    background: $cor-branca;
+    color: $cor-destaque;
+    font-size: .85rem;
+    font-weight: bold;
+    padding: 4px 16px;
+    border-radius: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+  }
+
+  &__lista {
+    padding: 0 44px;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 56px;
+    color: $cor-destaque;
+    font-weight: bold;
     text-decoration: none;
+
+    i {
+      color: $cor-destaque;
+      font-size: 1.2rem;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.agenda-slide {
+  padding: 0 10px;
+  height: 100%;
+}
+
+::ng-deep .agenda-carousel {
+  .slick-track {
+    display: flex !important;
   }
 
-  .item1 {
-    background-image: url("./../../../../../assets/ministerios/semana-oracao.png");
-  }
-  
-  .item2 {
-    background-image: url("./../../../../../assets/nino-ajuelhado.png");
-  }
+  .slick-slide {
+    height: auto;
+    align-self: stretch;
 
-  .item3 {
-    background-image: url("./../../../../../assets/domingo-culto.png");
-  }
-
-  .item4 {
-    background-image: url("./../../../../../assets/programacao/biblia-maos.png");
-  }
-
-  .item5 {
-    background-image: url("./../../../../../assets/quem-somos.png");
-  }
-
-  // .item1 {
-  //   background-image: url("./../../../../../assets/nino-ajuelhado.png");
-  // }
-
-  // .item2 {
-  //   background-image: url("./../../../../../assets/domingo-culto.png");
-  // }
-
-  // .item3 {
-  //   background-image: url("./../../../../../assets/galeria/vigilia-biel.png");
-  // }
-
-  // .item4 {
-  //   background-image: url("./../../../../../assets/programacao/biblia-maos.png");
-  // }
-
-  // .item5 {
-  //   background-image: url("./../../../../../assets/quem-somos.png");
-  // }
-
-
-  &__capa {
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    margin: 0 3px;
-    border-radius: 15px;
-    width: 100%;
-    overflow: hidden;
-    height: 400px;
-    &__conteudo {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background-color: rgba(24, 23, 22, 0.6); 
+    > div {
       height: 100%;
-      border-radius: 15px;
-      padding: 15px;
-      text-align: center;
-      color: #d23e3e;
-      font-weight: bold;
-      &:hover {
-        transform: scale(1.1);
-        transition: 0.2s ease-in-out;
-      }
-      h2 {
-        color: #fff;
-        font-size: 2rem;
-      }
-      span {
-        i {
-          color: #fff;
-          margin-right: 5px;
+    }
+  }
+
+  .slick-prev,
+  .slick-next {
+    width: 44px;
+    height: 44px;
+    background: $cor-degrade;
+    border-radius: 50%;
+    z-index: 1;
+
+    &:hover,
+    &:focus {
+      background: $cor-degrade;
+      opacity: .85;
+    }
+
+    &::before {
+      font-family: initial;
+      opacity: 1;
+      line-height: 1;
+    }
+  }
+
+  .slick-prev {
+    left: -6px;
+
+    &::before {
+      content: '\2039';
+      font-size: 28px;
+    }
+  }
+
+  .slick-next {
+    right: -6px;
+
+    &::before {
+      content: '\203A';
+      font-size: 28px;
+    }
+  }
+
+  .slick-dots {
+    bottom: -40px;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    li {
+      width: auto;
+      height: auto;
+      margin: 0;
+
+      button {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border-radius: 50px;
+        background: rgba($cor-destaque, .25);
+        transition: all .3s;
+
+        &::before {
+          content: none;
         }
-        color: #fff;
-        font-size: 1rem;
-        line-height: 32px;
       }
-      p {
-        margin-bottom: 2px;
-        color: #fff;
-        font-size: 1.4rem;
-        line-height: 27px;
+
+      &.slick-active button {
+        width: 26px;
+        background: $cor-degrade;
       }
     }
   }
 }
 
-@media screen and (max-width: 768px) {
-  .avisos {
-    a {
-      flex-direction: column;
-      .avisos__capa {
-        margin-bottom: 20px;
-        h2 {
-          font-size: 2.3rem;
-        }
-        p {
-          font-size: 1.3rem;
+.agenda-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: $cor-branca;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+  transition: all .3s;
 
-        }
-        &__conteudo {
-          transform: none;
-        }
-      }
-    }
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, .12);
+  }
+
+  &--proximo {
+    border-color: $cor-destaque;
+    background: linear-gradient(135deg, rgba($cor-inicio, .07), rgba($cor-fim, .07));
+  }
+
+  &__tag {
+    display: inline-block;
+    background: $cor-degrade;
+    color: $cor-branca;
+    font-size: .65rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  &__icone {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: $cor-degrade;
+    color: $cor-branca;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin: 0 auto 14px;
+  }
+
+  &__horario {
+    display: block;
+    font-size: .8rem;
+    font-weight: bold;
+    color: $cor-destaque;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    margin-bottom: 6px;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+    color: #000;
+    font-weight: bold;
   }
 }
 
-
-@media screen and (max-width: 700px) {
+@media screen and (max-width: $bp-tablet) {
   .avisos {
-    padding: 30px 0;
+    padding: 30px 20px;
+
     &__titulos {
+      white-space: normal;
       text-align: center;
-      white-space: inherit;
+
       h2 {
-        font-size: 1.6rem;
-        line-height: 30px;
+        font-size: 1.8rem;
       }
+
       h3 {
-        text-align: center;
-        font-size: 2rem;
-        line-height: 30px;
+        font-size: 1.6rem;
       }
     }
-    a {
-      .avisos__capa {
-        margin: 10px 0;
-        height: 300px;
+
+    &__lista {
+      padding: 0 30px;
+    }
+  }
+}
+
+// Alinhado ao breakpoint de slidesToShow: 1 do slideConfig (principais-programacoes.component.ts)
+@media screen and (max-width: 500px) {
+  .avisos__lista {
+    padding: 0 6px;
+  }
+
+  .agenda-slide {
+    padding: 0 4px;
+  }
+
+  ::ng-deep .agenda-carousel {
+    .slick-prev,
+    .slick-next {
+      width: 34px;
+      height: 34px;
+    }
+
+    .slick-prev {
+      left: -2px;
+
+      &::before {
+        font-size: 22px;
+      }
+    }
+
+    .slick-next {
+      right: -2px;
+
+      &::before {
+        font-size: 22px;
       }
     }
   }

@@ -1,7 +1,6 @@
 <section class="segundo-header">
   <div class="container d-flex justify-content-between">
     <div class="segundo-header__reder-sociais animate__animated animate__slideInLeft">
-
       <a href="https://www.instagram.com/iunidavilacarrao/" target="_blank">
         <i class="bi bi-instagram"></i>
       </a>
@@ -16,26 +15,50 @@
       </a>
     </div>
 
-    <div class="segundo-header__idioma animate__animated animate__slideInRight">
-      <button
-      (click)="setIdioma(false)"
-      class="segundo-header__idioma btn"
-      [style.background-color]="!idiomaEN ? 'rgba(24, 23, 22, 0.3)' : ''"
-      [style.color]="!idiomaEN ? '#fff' : '#000'"
-      >
-        <img src="assets/idiomas/bandeira-PT.jpg">
-        <span>&nbsp;Português</span>
-      </button>
+    @if (!scrolled) {
+      <div class="segundo-header__idioma animate__animated animate__slideInRight">
+        <button
+          (click)="setIdioma(false)"
+          class="segundo-header__idioma btn"
+          [style.background-color]="!idiomaEN ? 'rgba(24, 23, 22, 0.3)' : ''"
+          [style.color]="!idiomaEN ? '#fff' : '#000'"
+        >
+          <img src="assets/idiomas/bandeira-PT.jpg">
+          <span>&nbsp;Português</span>
+        </button>
 
-      <button
-      (click)="setIdioma(true)"
-      class="segundo-header__idioma btn"
-      [style.background-color]="idiomaEN ? 'rgba(24, 23, 22, 0.3)' : ''"
-      [style.color]="idiomaEN ? '#fff' : '#000'"
-      >
-        <img src="assets/idiomas/bandeira-ENG.jpg">
-        <span span>&nbsp;English</span>
-      </button>
-    </div>
+        <button
+          (click)="setIdioma(true)"
+          class="segundo-header__idioma btn"
+          [style.background-color]="idiomaEN ? 'rgba(24, 23, 22, 0.3)' : ''"
+          [style.color]="idiomaEN ? '#fff' : '#000'"
+        >
+          <img src="assets/idiomas/bandeira-ENG.jpg">
+          <span>&nbsp;English</span>
+        </button>
+      </div>
+    }
   </div>
 </section>
+
+@if (scrolled) {
+  <div class="idioma-flutuante">
+    <button
+      (click)="setIdioma(false)"
+      class="idioma-flutuante__btn"
+      [class.idioma-flutuante__btn--ativo]="!idiomaEN"
+    >
+      <img src="assets/idiomas/bandeira-PT.jpg" alt="Português">
+      <span>PT</span>
+    </button>
+
+    <button
+      (click)="setIdioma(true)"
+      class="idioma-flutuante__btn"
+      [class.idioma-flutuante__btn--ativo]="idiomaEN"
+    >
+      <img src="assets/idiomas/bandeira-ENG.jpg" alt="English">
+      <span>EN</span>
+    </button>
+  </div>
+}

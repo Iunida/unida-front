@@ -1,12 +1,10 @@
 @import "./../../../../styles/variables.scss";
+@import "./../../../../styles/mixins";
 
 .banner {
+  @include hero-background($bp-tablet);
   background-image: url('./../../../../../assets/caio-isa.png');
-  position: relative;
   background-position: top center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
   height: calc(100vh - 121px);
   display: inline-block;
   width: 100%;
@@ -41,10 +39,7 @@
   }
 }
 
-@media screen and (max-width: 768px) {
-  .banner {
-    background-attachment: scroll;
-  }
+@media screen and (max-width: $bp-tablet) {
   .banner {
     .slideshow-container {
         h1 {

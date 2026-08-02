@@ -1,0 +1,23 @@
+<div class="titulo-galeria">
+  <h1 class="texto-gradiente">{{ idiomaEN() ? 'Gallery' : 'Galeria' }}</h1>
+  <span class="titulo-galeria__contagem">
+    {{ idiomaEN() ? fotos.length + ' photos' : fotos.length + ' fotos' }}
+  </span>
+</div>
+
+<div class="container">
+  <div class="galeria-grid">
+    @for (foto of fotos; track foto) {
+      <img [src]="foto" alt="Igreja Unida Vila Carrão" (click)="abrirFoto(foto)">
+    }
+  </div>
+</div>
+
+@if (fotoSelecionada) {
+  <div class="lightbox" (click)="fecharFoto()">
+    <button class="lightbox__fechar" (click)="fecharFoto()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+    <img [src]="fotoSelecionada" (click)="$event.stopPropagation()">
+  </div>
+}

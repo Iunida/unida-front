@@ -1,69 +1,23 @@
-<section>
-  <!-- <div class="titulo-programacao">
-    <div class="container">
-      <h1>{{ idiomaEN() ? 'Unida Programming' : 'Programação Unida' }}</h1>
-    </div>
-  </div> -->
+<section class="container">
+  <div class="titulo-programacao">
+    <h1 class="texto-gradiente">{{ idiomaEN() ? 'Schedule for ' + mesAtual : 'Programação de ' + mesAtual }}</h1>
+    <span class="titulo-programacao__contagem">{{ totalEventosLabel }}</span>
+  </div>
 
-  <!-- <div class="programacao container">
-    <div class="segunda card">
-      <div class="transparencia">
-        <h2>{{ idiomaEN() ? 'Monday' : 'Segunda-feira' }}</h2>
-        <ul>
-          <li> 
-            <span class="horario">{{ idiomaEN() ? '8AM Starting with God' : '8h Começando com Deus' }}</span> 
-          <br>
-          <span>{{ idiomaEN() ? 'In Person' : 'Encontro Presencial' }}</span>
-          </li>
-          <li> 
-            <span class="horario">{{ idiomaEN() ? '8PM Families in Prayer' : '20h Famílias em Oração' }}</span>
-          <br>
-          <span>Online</span>
-          <span> 
-            <i class="bi bi-youtube"></i>
+  <div class="timeline-programacao">
+    @for (item of programacoes; track item.tituloPt + item.horarioPt) {
+      <div class="timeline-item" [class.timeline-item--proximo]="item === proximoEvento">
+        <div class="timeline-item__icone"><i class="bi {{ item.icone }}"></i></div>
+        <div class="timeline-item__conteudo">
+          <span class="timeline-item__horario">
+            {{ idiomaEN() ? item.horarioEn : item.horarioPt }}
+            @if (item === proximoEvento) {
+              <span class="tag-proximo">{{ idiomaEN() ? 'Next up' : 'Próximo' }}</span>
+            }
           </span>
-          </li>
-        </ul>
+          <h2>{{ idiomaEN() ? item.tituloEn : item.tituloPt }}</h2>
+        </div>
       </div>
-    </div>
-
-    <div class="card domingo">
-      <div class="transparencia">      
-      <h2>{{ idiomaEN() ? 'Sunday' : 'Domingo' }}</h2>
-        <ul>
-          <li> 
-            <span class="horario">{{ idiomaEN() ? '9am Baptism Class' : '9h Aula de Batismo' }}</span> 
-          <br>
-          <span>{{ idiomaEN() ? 'In Person' : 'Encontro Presencial' }}</span>
-          </li>
-          <li> 
-            <span class="horario">{{ idiomaEN() ? '10:30am Families in Prayer' : '10h30 Famílias em Oração' }}</span>
-          <br>
-          <span>{{ idiomaEN() ? 'In Person and Online' : 'Encontro Presencial e Online' }}</span>
-          <span> 
-            <i class="bi bi-youtube"></i>
-          </span>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card semana-oracao">
-      <div class="transparencia">
-        <h2>{{ idiomaEN() ? 'Week of Prayer' : 'Semana de oração' }}</h2>
-        <ul>
-          <li> 
-            <span class="horario">{{ idiomaEN() ? 'January 19th to 23rd at 8 PM' : '19 a 23 de janeiro às 20h' }}</span> 
-          </li>
-        </ul>
-      </div>
-    </div>
-
-  </div> -->
-
-
-  <app-principais-programacoes [idiomaEN]="idiomaEN()"/>
-
+    }
+  </div>
 </section>
-
-
