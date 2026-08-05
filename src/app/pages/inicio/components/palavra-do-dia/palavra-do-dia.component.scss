@@ -1,0 +1,45 @@
+@import "./../../../../styles/variables.scss";
+
+.palavra-do-dia {
+  background: $cor-degrade;
+  padding: 40px 20px;
+  text-align: center;
+
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, .2);
+    color: $cor-branca;
+    font-size: .75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+
+  &__texto {
+    max-width: 720px;
+    margin: 0 auto 14px;
+    color: $cor-branca;
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  &__ref {
+    display: block;
+    color: rgba(255, 255, 255, .85);
+    font-weight: bold;
+    font-size: .95rem;
+  }
+}
+
+@media screen and (max-width: $bp-mobile) {
+  .palavra-do-dia__texto {
+    font-size: 1.15rem;
+  }
+}

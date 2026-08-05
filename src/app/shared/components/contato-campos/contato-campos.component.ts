@@ -15,14 +15,13 @@ export class ContatoCamposComponent {
     private toastService: ToastrService
   ) { }
 
-  enviar(nome: string, email: string, mensagem: string) {
+  enviar(nome: string, mensagem: string) {
     this.toastService.success("Mensagem enviada com sucesso!");
     const telefone = '5511945308006';
 
     // Monta o texto da mensagem
     const texto = `*Novo Contato Via Site*%0A%0A` +
       `*Nome:* ${nome}%0A` +
-      `*E-mail:* ${email}%0A` +
       `*Mensagem:* ${mensagem}`;
 
     // Cria a URL do WhatsApp

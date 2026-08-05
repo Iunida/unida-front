@@ -1,0 +1,9 @@
+@if (versiculo) {
+  <section class="palavra-do-dia">
+    <div class="container">
+      <span class="palavra-do-dia__tag"><i class="bi bi-book-half"></i> Palavra do dia</span>
+      <p class="palavra-do-dia__texto">"{{ versiculo.texto }}"</p>
+      <span class="palavra-do-dia__ref">{{ versiculo.livro }} {{ versiculo.capitulo }}:{{ versiculo.numero }}</span>
+    </div>
+  </section>
+}

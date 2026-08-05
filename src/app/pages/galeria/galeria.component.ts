@@ -15,7 +15,6 @@ export class GaleriaComponent implements OnInit {
   // Troque por src/assets/ultimas-fotos assim que as fotos forem exportadas em JPEG/WebP.
   fotos: string[] = [
     'assets/galeria/edao.jpg',
-    'assets/galeria/edao-linha-tempo.jpg',
     'assets/galeria/eder-quadriculado.jpg',
     'assets/galeria/jhow.jpg',
     'assets/galeria/joao.jpg',
@@ -27,9 +26,24 @@ export class GaleriaComponent implements OnInit {
     'assets/galeria/robson.jpg',
     'assets/galeria/ster.jpg',
     'assets/galeria/sueli.jpg',
-    'assets/galeria/vigilia.png',
-    'assets/galeria/vigilia-biel.png',
-    'assets/galeria/ze.jpg'
+    'assets/galeria/jovens.png',
+    'assets/galeria/louvor.png',
+    'assets/galeria/ze.jpg',
+    'assets/galeria/ministerio-crianca.jpg',
+    'assets/galeria/semana-oracao.png',
+    'assets/galeria/crianca.png',
+    'assets/galeria/teens.png',
+    'assets/galeria/domingo-culto.png',
+    'assets/galeria/caio-isa.png',
+    'assets/galeria/nino-ajuelhado.png',
+    'assets/galeria/pam-caique.png',
+    'assets/galeria/pastor-eder-mao-alto.jpg',
+    'assets/galeria/pastor-eder-ok.jpg',
+    'assets/galeria/pastor-eder-pregando.jpg',
+    'assets/galeria/pastor-eder-valores.png',
+  
+    'assets/galeria/domingo.jpg'
+    
   ];
 
   fotoSelecionada: string | null = null;

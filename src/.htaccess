@@ -1,0 +1,13 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Serve arquivos e pastas reais normalmente (assets, css, js, imagens...)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Qualquer outra rota (ex: /programacoes, /quem-somos) cai no index.html
+  # e o Angular Router assume a partir daí.
+  RewriteRule ^ index.html [L]
+</IfModule>

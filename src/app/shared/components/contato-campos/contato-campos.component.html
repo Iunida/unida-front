@@ -1,28 +1,20 @@
 <div class="contact">
-  <div class="container">
+  <div class="contact__card">
     <div class="contact__title">
       <h2>{{ idiomaEN ? 'Send a Message' : 'Enviar mensagem' }}</h2>
-  </div>
+    </div>
     <div class="contact__filds">
-      <div class="contact__filds--line col-md-8">
-          <!-- <label class="label" for="name">Nome</label> -->
-          <input #nome class="text-input" onkeyup="this.value=this.value.replace(/[<>$¨¨!@#1234567890*{}]/g,'')"
-              id="name" name="name" autocomplete="off" [placeholder]="idiomaEN ? 'Name' : 'Nome' " type="text">
+      <div class="contact__filds--line">
+        <input #nome class="text-input" onkeyup="this.value=this.value.replace(/[<>$¨¨!@#1234567890*{}]/g,'')"
+            id="name" name="name" autocomplete="off" [placeholder]="idiomaEN ? 'Name' : 'Nome' " type="text">
       </div>
 
-      <div class="contact__filds--line col-md-8">
-          <!-- <label class="label" for="email">E-mail</label> -->
-          <input #email class="text-input" id="email" name="email" autocomplete="off" [placeholder]="idiomaEN ? 'Email' : 'E-mail'"
-              type="email">
+      <div class="contact__filds--line">
+        <textarea #mensagem class="text-input txt-mensagem" [placeholder]="idiomaEN ? 'Message' : 'Mensagem'" autocomplete="off" id="text_mensagem"
+            rows="4" onkeyup="this.value=this.value.replace(/[<>$¨¨#*{}]/g,'')"></textarea>
       </div>
 
-      <div class="contact__filds--line col-md-8">
-          <!-- <label class="label" for="mensagem">Mensagem</label> -->
-          <textarea #mensagem class="text-input txt-mensagem" [placeholder]="idiomaEN ? 'Message' : 'Mensagem'" autocomplete="off" id="text_mensagem"
-              rows="3" onkeyup="this.value=this.value.replace(/[<>$¨¨#*{}]/g,'')"></textarea>
-      </div>
-
-      <div class="button" (click)="enviar(nome.value, email.value, mensagem.value)">
+      <div class="button" (click)="enviar(nome.value, mensagem.value)">
           <button class="button__btn">{{ idiomaEN ? 'Send' : 'Enviar' }}</button>
       </div>
     </div>

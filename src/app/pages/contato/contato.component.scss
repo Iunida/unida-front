@@ -1,5 +1,4 @@
 @import "./../../../app/styles/variables.scss";
-@import "./../../../app/styles/mixins";
 
 .titulo-contato {
   text-align: center;
@@ -98,19 +97,8 @@
   }
 }
 
-.fale-conosco {
-  @include hero-background;
-  background-image: url('./../../../assets/frente-unida.png');
-  background-position: top;
-  height: calc(100vh - 180px);
-}
-
 @media screen and (max-width: $bp-mobile) {
   .titulo-contato h1 {
     font-size: 1.8rem;
-  }
-
-  .fale-conosco {
-    height: calc(100vh - 144px);
   }
 }
