@@ -24,16 +24,27 @@ interface LivroApi {
   }[];
 }
 
+// Nome em inglês de cada livro, pelo código OSIS (mesmo código usado nas referências).
+const NOMES_EN: Record<string, string> = {
+  John: 'John', Ps: 'Psalms', Phil: 'Philippians', Jer: 'Jeremiah', Rom: 'Romans',
+  Prov: 'Proverbs', Isa: 'Isaiah', Matt: 'Matthew', '2Cor': '2 Corinthians', Josh: 'Joshua',
+  Gal: 'Galatians', Eph: 'Ephesians', '1Cor': '1 Corinthians', Heb: 'Hebrews', Col: 'Colossians',
+  '1Pet': '1 Peter', Deut: 'Deuteronomy', Eccl: 'Ecclesiastes', Lam: 'Lamentations', Mic: 'Micah',
+  Zeph: 'Zephaniah', Mal: 'Malachi', Mark: 'Mark', Luke: 'Luke', Acts: 'Acts', '2Tim': '2 Timothy',
+  '1Thess': '1 Thessalonians', '2Thess': '2 Thessalonians', Jas: 'James'
+};
+
 @Injectable({
   providedIn: 'root'
 })
 export class VersiculoService {
   private http = inject(HttpClient);
 
-  // Dados da Bíblia (tradução Almeida Livre) hospedados no CDN do GitHub — muito mais
-  // estável que APIs de terceiros em hospedagens gratuitas (a Bíblia Digital, por
-  // exemplo, estava fora do ar quando implementamos isso).
-  private readonly baseUrl = 'https://raw.githubusercontent.com/midvash/bible-data/main/versions/pt/almeida-livre/books';
+  // Dados da Bíblia hospedados no CDN do GitHub — muito mais estável que APIs de
+  // terceiros em hospedagens gratuitas (a Bíblia Digital, por exemplo, estava fora
+  // do ar quando implementamos isso). Português: Almeida Livre. Inglês: King James.
+  private readonly baseUrlPt = 'https://raw.githubusercontent.com/midvash/bible-data/main/versions/pt/almeida-livre/books';
+  private readonly baseUrlEn = 'https://raw.githubusercontent.com/midvash/bible-data/main/versions/en/kjv/books';
   private readonly chaveCache = 'unida-versiculo-do-dia';
 
   // Referências curadas (não sorteamos o livro inteiro pra não cair em genealogia).
@@ -142,9 +153,10 @@ export class VersiculoService {
     { livro: '1 Pedro', codigo: '1Pet', capitulo: 2, numero: 9 }
   ];
 
-  getVersiculoDoDia(): Observable<Versiculo | null> {
+  getVersiculoDoDia(idiomaEN: boolean): Observable<Versiculo | null> {
     const hoje = this.getDataLocal();
-    const cacheBruto = localStorage.getItem(this.chaveCache);
+    const chave = `${this.chaveCache}-${idiomaEN ? 'en' : 'pt'}`;
+    const cacheBruto = localStorage.getItem(chave);
 
     if (cacheBruto) {
       const cache = JSON.parse(cacheBruto);
@@ -154,21 +166,23 @@ export class VersiculoService {
     }
 
     const referencia = this.referencias[this.getDiaDoAno() % this.referencias.length];
+    const baseUrl = idiomaEN ? this.baseUrlEn : this.baseUrlPt;
+    const nomeLivro = idiomaEN ? (NOMES_EN[referencia.codigo] ?? referencia.codigo) : referencia.livro;
 
-    return this.http.get<LivroApi>(`${this.baseUrl}/${referencia.codigo}.json`).pipe(
+    return this.http.get<LivroApi>(`${baseUrl}/${referencia.codigo}.json`).pipe(
       map(livro => {
         const capitulo = livro.chapters.find(c => c.chapter === referencia.capitulo);
         const verso = capitulo?.verses.find(v => v.number === referencia.numero);
 
         return {
-          livro: referencia.livro,
+          livro: nomeLivro,
           capitulo: referencia.capitulo,
           numero: referencia.numero,
           texto: verso?.text ?? ''
         };
       }),
       tap(versiculo => {
-        localStorage.setItem(this.chaveCache, JSON.stringify({ data: hoje, versiculo }));
+        localStorage.setItem(chave, JSON.stringify({ data: hoje, versiculo }));
       }),
       catchError(() => of(null))
     );
