@@ -42,14 +42,6 @@ export class ProgramacaoService {
       icone: 'bi-cup-fill'
     },
     {
-      data: '2026-08-15T15:00:00',
-      horarioPt: 'Sábado, dia 15, às 15h',
-      horarioEn: 'Saturday, the 15th, at 3 PM',
-      tituloPt: 'Encontro com a Família',
-      tituloEn: 'Family Gathering',
-      icone: 'bi-people-fill'
-    },
-    {
       data: '2026-08-17T00:00:00',
       horarioPt: 'De 17 a 23 de agosto',
       horarioEn: 'August 17th to 23rd',
