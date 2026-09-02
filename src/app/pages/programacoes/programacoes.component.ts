@@ -1,4 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { DadosService } from '../../shared/services/dados.service';
 import { ProgramacaoService, ItemProgramacao } from '../../shared/services/programacao.service';
 
@@ -12,6 +13,7 @@ import { ProgramacaoService, ItemProgramacao } from '../../shared/services/progr
 export class ProgramacoesComponent implements OnInit {
   private dadosService = inject(DadosService);
   private programacaoService = inject(ProgramacaoService);
+  private router = inject(Router);
   idiomaEN: any;
   programacoes: ItemProgramacao[] = this.programacaoService.getProgramacoes();
   proximoEvento = this.programacaoService.getProximoEvento();
@@ -30,5 +32,11 @@ export class ProgramacoesComponent implements OnInit {
     return this.idiomaEN()
       ? `${n} event${n === 1 ? '' : 's'} this month`
       : `${n} evento${n === 1 ? '' : 's'} neste mês`;
+  }
+
+  abrirDetalhe(item: ItemProgramacao) {
+    if (item.link) {
+      this.router.navigate([item.link]);
+    }
   }
 }

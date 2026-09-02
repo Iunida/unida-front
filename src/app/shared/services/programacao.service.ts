@@ -7,6 +7,7 @@ export interface ItemProgramacao {
   tituloPt: string;
   tituloEn: string;
   icone: string;
+  link?: string;
 }
 
 @Injectable({
@@ -18,49 +19,33 @@ export class ProgramacaoService {
   // "data" é usada só pra calcular o próximo evento e ordenar; o texto exibido é horarioPt/horarioEn.
   private programacoes: ItemProgramacao[] = [
     {
-      data: '2026-08-08T17:00:00',
-      horarioPt: 'Sábado, dia 8, às 17h',
-      horarioEn: 'Saturday, the 8th, at 5 PM',
+      data: '2026-09-12T17:00:00',
+      horarioPt: 'Sábado, dia 12, às 17h',
+      horarioEn: 'Saturday, the 12th, at 5 PM',
       tituloPt: 'Estudo Bíblico',
       tituloEn: 'Bible Study',
       icone: 'bi-book-half'
     },
     {
-      data: '2026-08-08T19:30:00',
-      horarioPt: 'Sábado, dia 8, às 19h30',
-      horarioEn: 'Saturday, the 8th, at 7:30 PM',
+      data: '2026-09-13T10:30:00',
+      horarioPt: 'Domingo, dia 13, às 10h30',
+      horarioEn: 'Sunday, the 13th, at 10:30 AM',
+      tituloPt: 'Santa Ceia',
+      tituloEn: 'Communion',
+      icone: 'bi-cup-fill'
+    },
+    {
+      data: '2026-09-19T19:30:00',
+      horarioPt: 'Sábado, dia 19, às 19h30',
+      horarioEn: 'Saturday, the 19th, at 7:30 PM',
       tituloPt: 'Hope',
       tituloEn: 'Hope',
       icone: 'bi-lightning-charge-fill'
     },
     {
-      data: '2026-08-09T10:30:00',
-      horarioPt: 'Domingo, dia 9, às 10h30',
-      horarioEn: 'Sunday, the 9th, at 10:30 AM',
-      tituloPt: 'Santa Ceia e Homenagem aos Pais',
-      tituloEn: 'Communion & Father’s Day Tribute',
-      icone: 'bi-cup-fill'
-    },
-    {
-      data: '2026-08-17T00:00:00',
-      horarioPt: 'De 17 a 23 de agosto',
-      horarioEn: 'August 17th to 23rd',
-      tituloPt: 'Semana Missionária - África do Sul',
-      tituloEn: 'Missionary Week - South Africa',
-      icone: 'bi-globe'
-    },
-    {
-      data: '2026-08-22T19:00:00',
-      horarioPt: 'Sábado, dia 22, às 19h',
-      horarioEn: 'Saturday, the 22nd, at 7 PM',
-      tituloPt: 'Aviva Jovem',
-      tituloEn: 'Aviva Youth',
-      icone: 'bi-fire'
-    },
-    {
-      data: '2026-08-29T17:00:00',
-      horarioPt: 'Sábado, dia 29, às 17h',
-      horarioEn: 'Saturday, the 29th, at 5 PM',
+      data: '2026-09-26T17:00:00',
+      horarioPt: 'Sábado, dia 26, às 17h',
+      horarioEn: 'Saturday, the 26th, at 5 PM',
       tituloPt: 'Estudo Bíblico',
       tituloEn: 'Bible Study',
       icone: 'bi-book-half'

@@ -177,6 +177,25 @@
     background: linear-gradient(135deg, rgba($cor-inicio, .07), rgba($cor-fim, .07));
   }
 
+  &--clicavel {
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid $cor-destaque;
+      outline-offset: 2px;
+    }
+  }
+
+  &__saiba-mais {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: .8rem;
+    font-weight: bold;
+    color: $cor-destaque;
+  }
+
   &__tag {
     display: inline-block;
     background: $cor-degrade;

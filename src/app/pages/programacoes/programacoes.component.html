@@ -8,7 +8,14 @@
     @for (item of programacoes; track item.tituloPt + item.horarioPt) {
       <div class="timeline-item" [class.timeline-item--proximo]="item === proximoEvento">
         <div class="timeline-item__icone"><i class="bi {{ item.icone }}"></i></div>
-        <div class="timeline-item__conteudo">
+        <div
+          class="timeline-item__conteudo"
+          [class.timeline-item__conteudo--clicavel]="item.link"
+          [attr.role]="item.link ? 'link' : null"
+          [attr.tabindex]="item.link ? 0 : null"
+          (click)="abrirDetalhe(item)"
+          (keyup.enter)="abrirDetalhe(item)"
+        >
           <span class="timeline-item__horario">
             {{ idiomaEN() ? item.horarioEn : item.horarioPt }}
             @if (item === proximoEvento) {
@@ -16,6 +23,12 @@
             }
           </span>
           <h2>{{ idiomaEN() ? item.tituloEn : item.tituloPt }}</h2>
+          @if (item.link) {
+            <span class="timeline-item__saiba-mais">
+              {{ idiomaEN() ? 'See details' : 'Ver detalhes' }}
+              <i class="bi bi-arrow-right"></i>
+            </span>
+          }
         </div>
       </div>
     }

@@ -9,21 +9,33 @@
     <div class="avisos__lista">
       <ngx-slick-carousel class="agenda-carousel" #agendaCarousel="slick-carousel" [config]="slideConfig">
         <div ngxSlickItem class="agenda-slide" *ngFor="let item of programacoes">
-          <div class="agenda-card" [class.agenda-card--proximo]="item === proximoEvento">
+          <div
+            class="agenda-card"
+            [class.agenda-card--proximo]="item === proximoEvento"
+            [class.agenda-card--clicavel]="item.link"
+            [attr.role]="item.link ? 'link' : null"
+            [attr.tabindex]="item.link ? 0 : null"
+            (click)="abrirDetalhe(item)"
+            (keyup.enter)="abrirDetalhe(item)"
+          >
             <span class="agenda-card__tag" *ngIf="item === proximoEvento">
               {{ idiomaEN ? 'Next up' : 'Próximo evento' }}
             </span>
             <div class="agenda-card__icone"><i class="bi {{ item.icone }}"></i></div>
             <span class="agenda-card__horario">{{ idiomaEN ? item.horarioEn : item.horarioPt }}</span>
             <h2>{{ idiomaEN ? item.tituloEn : item.tituloPt }}</h2>
+            <span class="agenda-card__saiba-mais" *ngIf="item.link">
+              {{ idiomaEN ? 'See details' : 'Ver detalhes' }}
+              <i class="bi bi-arrow-right"></i>
+            </span>
           </div>
         </div>
       </ngx-slick-carousel>
     </div>
 
-    <a class="avisos__link" href="https://www.youtube.com/@iunidatv2281/streams" target="_blank">
-      {{ idiomaEN ? 'Watch live on YouTube' : 'Assista ao vivo no YouTube' }}
-      <i class="bi bi-youtube"></i>
+    <a class="avisos__link" routerLink="/programacoes">
+      {{ idiomaEN ? 'See full schedule' : 'Ver programação completa' }}
+      <i class="bi bi-arrow-right"></i>
     </a>
   </div>
 </section>

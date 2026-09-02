@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { SlickCarouselModule } from 'ngx-slick-carousel';
 import { ProgramacaoService, ItemProgramacao } from '../../../../shared/services/programacao.service';
 
 @Component({
   selector: 'app-principais-programacoes',
   standalone: true,
-  imports: [CommonModule, SlickCarouselModule],
+  imports: [CommonModule, SlickCarouselModule, RouterLink],
   templateUrl: './principais-programacoes.component.html',
   styleUrl: './principais-programacoes.component.scss'
 })
@@ -14,6 +15,7 @@ export class PrincipaisProgramacoesComponent {
   @Input() idiomaEN: boolean = false;
 
   private programacaoService = inject(ProgramacaoService);
+  private router = inject(Router);
   programacoes: ItemProgramacao[] = this.programacaoService.getProgramacoes();
   proximoEvento = this.programacaoService.getProximoEvento();
 
@@ -43,5 +45,11 @@ export class PrincipaisProgramacoesComponent {
     return this.idiomaEN
       ? `${n} event${n === 1 ? '' : 's'} this month`
       : `${n} evento${n === 1 ? '' : 's'} neste mês`;
+  }
+
+  abrirDetalhe(item: ItemProgramacao) {
+    if (item.link) {
+      this.router.navigate([item.link]);
+    }
   }
 }
