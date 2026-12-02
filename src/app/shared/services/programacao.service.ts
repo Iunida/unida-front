@@ -19,36 +19,36 @@ export class ProgramacaoService {
   // "data" é usada só pra calcular o próximo evento e ordenar; o texto exibido é horarioPt/horarioEn.
   private programacoes: ItemProgramacao[] = [
     {
-      data: '2026-09-12T17:00:00',
-      horarioPt: 'Sábado, dia 12, às 17h',
-      horarioEn: 'Saturday, the 12th, at 5 PM',
-      tituloPt: 'Estudo Bíblico',
-      tituloEn: 'Bible Study',
-      icone: 'bi-book-half'
+      data: '2026-12-05T09:00:00',
+      horarioPt: 'Sábado, dia 5',
+      horarioEn: 'Saturday, the 5th',
+      tituloPt: 'Festa Ágape e Batismo - Santa Branca/SP',
+      tituloEn: 'Agape Feast and Baptism - Santa Branca/SP',
+      icone: 'bi-droplet-fill'
     },
     {
-      data: '2026-09-13T10:30:00',
+      data: '2026-12-13T10:30:00',
       horarioPt: 'Domingo, dia 13, às 10h30',
       horarioEn: 'Sunday, the 13th, at 10:30 AM',
       tituloPt: 'Santa Ceia',
-      tituloEn: 'Communion',
+      tituloEn: 'Holy Communion',
       icone: 'bi-cup-fill'
     },
     {
-      data: '2026-09-19T19:30:00',
-      horarioPt: 'Sábado, dia 19, às 19h30',
-      horarioEn: 'Saturday, the 19th, at 7:30 PM',
-      tituloPt: 'Hope',
-      tituloEn: 'Hope',
-      icone: 'bi-lightning-charge-fill'
+      data: '2026-12-20T10:30:00',
+      horarioPt: 'Domingo, dia 20, às 10h30',
+      horarioEn: 'Sunday, the 20th, at 10:30 AM',
+      tituloPt: 'Especial de Natal - O REI MAIOR',
+      tituloEn: 'Christmas Special - THE GREATEST KING',
+      icone: 'bi-star-fill'
     },
     {
-      data: '2026-09-26T17:00:00',
-      horarioPt: 'Sábado, dia 26, às 17h',
-      horarioEn: 'Saturday, the 26th, at 5 PM',
-      tituloPt: 'Estudo Bíblico',
-      tituloEn: 'Bible Study',
-      icone: 'bi-book-half'
+      data: '2026-12-27T10:30:00',
+      horarioPt: 'Domingo, dia 27, às 10h30',
+      horarioEn: 'Sunday, the 27th, at 10:30 AM',
+      tituloPt: 'Culto Conta a Bênção',
+      tituloEn: 'Count the Blessings Service',
+      icone: 'bi-gift-fill'
     }
   ];
 
