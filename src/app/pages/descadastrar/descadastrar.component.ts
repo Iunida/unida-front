@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TurnstileComponent } from '../../shared/components/turnstile/turnstile.component';
 import { CadastroNoAparelho, CadastroService, ConfigPublica } from '../../shared/services/cadastro.service';
+import { ConfirmacaoService } from '../../shared/services/confirmacao.service';
 import { DadosService } from '../../shared/services/dados.service';
 import { mascararTelefone, telefoneValido } from '../../shared/utils/telefone';
 
@@ -14,7 +15,10 @@ const TEXTOS = {
     textoSemCadastro: 'Digite o WhatsApp cadastrado e a gente para de mandar mensagens para ele.',
     pararMensagens: 'Parar de receber mensagens',
     apagarDados: 'Apagar meus dados',
-    confirmarApagar: 'Apagar seu cadastro na Igreja Unida? Isso não pode ser desfeito.',
+    confirmarApagar: 'Apagar seu cadastro na Igreja Unida?',
+    confirmarApagarTexto: 'Isso não pode ser desfeito.',
+    confirmarApagarBotao: 'Apagar',
+    cancelar: 'Cancelar',
     pronto: 'Pronto!',
     descadastrado: 'Se este número estiver cadastrado, ele não vai mais receber nossas mensagens.',
     apagado: 'Seus dados foram apagados. Se quiser voltar, é só se cadastrar de novo.',
@@ -28,7 +32,10 @@ const TEXTOS = {
     textoSemCadastro: "Type the registered WhatsApp number and we'll stop sending messages to it.",
     pararMensagens: 'Stop receiving messages',
     apagarDados: 'Delete my data',
-    confirmarApagar: 'Delete your registration at Igreja Unida? This cannot be undone.',
+    confirmarApagar: 'Delete your registration at Igreja Unida?',
+    confirmarApagarTexto: 'This cannot be undone.',
+    confirmarApagarBotao: 'Delete',
+    cancelar: 'Cancel',
     pronto: 'Done!',
     descadastrado: 'If this number is registered, it will no longer receive our messages.',
     apagado: 'Your data has been deleted. If you want to come back, just register again.',
@@ -50,6 +57,7 @@ export class DescadastrarComponent implements OnInit {
   private dadosService = inject(DadosService);
   private cadastroService = inject(CadastroService);
   private toastService = inject(ToastrService);
+  private confirmacao = inject(ConfirmacaoService);
 
   idiomaEN = this.dadosService.getIdioma();
   t = computed(() => this.idiomaEN() ? TEXTOS.en : TEXTOS.pt);
@@ -92,9 +100,20 @@ export class DescadastrarComponent implements OnInit {
   }
 
   // Só aparece para quem se cadastrou neste celular: o token guardado aqui prova que o cadastro é da pessoa.
-  apagarDados(): void {
+  async apagarDados(): Promise<void> {
     const cadastro = this.cadastroNoAparelho();
-    if (!cadastro || this.enviando() || !confirm(this.t().confirmarApagar)) {
+    if (!cadastro || this.enviando()) {
+      return;
+    }
+    const t = this.t();
+    const confirmado = await this.confirmacao.perguntar({
+      titulo: t.confirmarApagar,
+      mensagem: t.confirmarApagarTexto,
+      confirmar: t.confirmarApagarBotao,
+      cancelar: t.cancelar,
+      perigo: true
+    });
+    if (!confirmado) {
       return;
     }
     this.enviando.set(true);

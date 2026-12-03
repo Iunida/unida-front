@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { ConfirmacaoComponent } from './shared/components/confirmacao/confirmacao.component';
 import { FooterComponent } from './shared/components/footer/footer.component';
 import { HeaderIdiomaEMidiaComponent } from './shared/components/header-idioma-e-midia/header-idioma-e-midia.component';
 import { HeaderComponent } from './shared/components/header/header.component';
@@ -14,7 +15,8 @@ import { HeaderComponent } from './shared/components/header/header.component';
     RouterOutlet,
     HeaderComponent,
     HeaderIdiomaEMidiaComponent,
-    FooterComponent
+    FooterComponent,
+    ConfirmacaoComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'

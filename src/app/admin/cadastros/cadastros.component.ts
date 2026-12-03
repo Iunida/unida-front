@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import copy from 'copy-to-clipboard';
 import { ToastrService } from 'ngx-toastr';
 import { Observable } from 'rxjs';
+import { ConfirmacaoService } from '../../shared/services/confirmacao.service';
 import { AdminAuthService } from '../services/admin-auth.service';
 import { AdminPessoasService, PessoaAdmin } from '../services/admin-pessoas.service';
 
@@ -47,6 +48,7 @@ export class CadastrosComponent implements OnInit {
   private pessoasService = inject(AdminPessoasService);
   private auth = inject(AdminAuthService);
   private toastService = inject(ToastrService);
+  private confirmacao = inject(ConfirmacaoService);
 
   usuario = this.auth.getUsuario();
   pessoas = signal<PessoaAdmin[]>([]);
@@ -151,14 +153,18 @@ export class CadastrosComponent implements OnInit {
     this.executar(pessoa, this.pessoasService.registrarVisita(pessoa.id), `Visita de hoje registrada para ${pessoa.nome}.`);
   }
 
-  alternarAdmin(pessoa: PessoaAdmin, evento: Event): void {
+  async alternarAdmin(pessoa: PessoaAdmin, evento: Event): Promise<void> {
     const caixa = evento.target as HTMLInputElement;
     const tornarAdmin = caixa.checked;
-    const pergunta = tornarAdmin
-      ? `Tornar ${pessoa.nome} admin? A pessoa vai poder ver e alterar todos os cadastros.`
-      : `Tirar o acesso de admin de ${pessoa.nome}?`;
+    const confirmado = await this.confirmacao.perguntar(tornarAdmin
+      ? {
+          titulo: `Tornar ${pessoa.nome} admin?`,
+          mensagem: 'A pessoa vai poder ver e alterar todos os cadastros.',
+          confirmar: 'Tornar admin'
+        }
+      : { titulo: `Tirar o acesso de admin de ${pessoa.nome}?`, confirmar: 'Tirar acesso', perigo: true });
 
-    if (!confirm(pergunta)) {
+    if (!confirmado) {
       caixa.checked = !tornarAdmin;
       return;
     }
@@ -196,8 +202,14 @@ export class CadastrosComponent implements OnInit {
     });
   }
 
-  remover(pessoa: PessoaAdmin): void {
-    if (!confirm(`Apagar o cadastro de ${pessoa.nome}? Isso não pode ser desfeito.`)) {
+  async remover(pessoa: PessoaAdmin): Promise<void> {
+    const confirmado = await this.confirmacao.perguntar({
+      titulo: `Apagar o cadastro de ${pessoa.nome}?`,
+      mensagem: 'Isso não pode ser desfeito.',
+      confirmar: 'Apagar',
+      perigo: true
+    });
+    if (!confirmado) {
       return;
     }
     this.executar(pessoa, this.pessoasService.remover(pessoa.id), `Cadastro de ${pessoa.nome} apagado.`);

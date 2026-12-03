@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
+import { ConfirmacaoService } from '../../shared/services/confirmacao.service';
 import { AdminEventosService, DadosEvento, EventoAdmin } from '../services/admin-eventos.service';
 
 // Mesma lista que a API aceita (EventosService::ICONES).
@@ -72,6 +73,7 @@ function agruparPorMes(eventos: EventoAdmin[]): GrupoDoMes[] {
 export class ProgramacaoAdminComponent implements OnInit {
   private eventosService = inject(AdminEventosService);
   private toastService = inject(ToastrService);
+  private confirmacao = inject(ConfirmacaoService);
 
   readonly icones = ICONES_EVENTO;
   readonly paginas = PAGINAS_DO_SITE;
@@ -180,8 +182,14 @@ export class ProgramacaoAdminComponent implements OnInit {
     });
   }
 
-  remover(evento: EventoAdmin): void {
-    if (!confirm(`Excluir "${evento.tituloPt}"? Ele sai do site na hora.`)) {
+  async remover(evento: EventoAdmin): Promise<void> {
+    const confirmado = await this.confirmacao.perguntar({
+      titulo: `Excluir "${evento.tituloPt}"?`,
+      mensagem: 'Ele sai do site na hora.',
+      confirmar: 'Excluir',
+      perigo: true
+    });
+    if (!confirmado) {
       return;
     }
     this.eventosService.remover(evento.id).subscribe({
