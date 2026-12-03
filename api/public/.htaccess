@@ -1,0 +1,9 @@
+# Tudo que chega em /api vai para o index.php; o roteador da API decide o resto.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /api/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+Options -Indexes

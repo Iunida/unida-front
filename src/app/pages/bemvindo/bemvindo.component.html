@@ -1,0 +1,194 @@
+<section class="unida-pagina">
+  <div class="unida-cartao">
+    <img src="assets/logo_unida.png" class="unida-logo" alt="Igreja Unida Vila Carrão">
+
+    @if (concluido()) {
+      <div class="final animate__animated animate__fadeInUp">
+        <div class="final__icone"><i class="bi bi-check-lg"></i></div>
+        <h1 class="unida-titulo">{{ tituloFinal() }}</h1>
+        <p class="unida-subtitulo">{{ t().textoFinal }}</p>
+
+        <a class="unida-botao" href="assets/contato/igreja-unida.vcf" download="Igreja Unida.vcf">
+          <i class="bi bi-person-plus-fill"></i> {{ t().salvarContato }}
+        </a>
+        <a class="unida-botao unida-botao--secundario final__botao" href="https://wa.me/5511945308006" target="_blank" rel="noopener">
+          <i class="bi bi-whatsapp"></i> {{ t().falarWhatsapp }}
+        </a>
+        @if (querDevocional() && config()?.canalWhatsapp; as canal) {
+          <a class="unida-botao unida-botao--secundario final__botao" [href]="canal" target="_blank" rel="noopener">
+            <i class="bi bi-book-half"></i> {{ t().seguirCanal }}
+          </a>
+        }
+
+        <div class="final__links">
+          <a routerLink="/quem-somos">{{ t().conhecaUnida }}</a>
+          <a routerLink="/programacoes">{{ t().verProgramacao }}</a>
+        </div>
+      </div>
+    } @else if (cadastroNoAparelho()) {
+      <div class="de-novo animate__animated animate__fadeIn">
+        <h1 class="unida-titulo">{{ t().deNovoTitulo(primeiroNome()) }}</h1>
+
+        @if (cadastroNoAparelho()?.tipo === 'membro') {
+          <p class="unida-subtitulo">{{ t().membroJaCadastrado }}</p>
+        } @else if (visitaRegistrada()) {
+          <div class="final__icone animate__animated animate__bounceIn"><i class="bi bi-check-lg"></i></div>
+          <p class="unida-subtitulo">{{ t().visitaRegistrada }}</p>
+        } @else {
+          <p class="unida-subtitulo">{{ t().deNovoTexto }}</p>
+          <button type="button" class="unida-botao" [disabled]="enviando()" (click)="registrarVisita()">
+            <i class="bi bi-check-lg"></i> {{ enviando() ? t().enviando : t().registrarVisita }}
+          </button>
+        }
+
+        <div class="final__links">
+          <a routerLink="/programacoes">{{ t().verProgramacao }}</a>
+          <button type="button" class="unida-link-simples" (click)="naoSouEu()">{{ t().naoSouEu }}</button>
+        </div>
+      </div>
+    } @else {
+      <div class="passos" aria-hidden="true">
+        <div class="passos__trilho">
+          <div class="passos__progresso" [style.width.%]="progresso()"></div>
+        </div>
+        @for (n of passos; track n) {
+          <span class="passos__bolinha" [class.passos__bolinha--feita]="n < passo()" [class.passos__bolinha--atual]="n === passo()">
+            @if (n < passo()) {
+              <i class="bi bi-check-lg"></i>
+            } @else {
+              {{ n }}
+            }
+          </span>
+        }
+      </div>
+      <p class="passos__texto">{{ t().passo }} {{ passo() }} {{ t().de }} {{ totalPassos }}</p>
+
+      <form (ngSubmit)="avancar()" novalidate>
+        <!-- Campo invisível para pegar robôs: pessoa de verdade nunca preenche. -->
+        <input type="text" name="site" class="campo-robo" tabindex="-1" autocomplete="off" aria-hidden="true" [(ngModel)]="site">
+
+        @switch (passo()) {
+          @case (1) {
+            <div class="passo animate__animated" [class.animate__fadeInRight]="!voltando()" [class.animate__fadeInLeft]="voltando()">
+              <label class="unida-titulo" for="nome">{{ t().p1Titulo }}</label>
+              <input id="nome" name="nome" class="unida-campo" maxlength="60" autocomplete="given-name"
+                [placeholder]="t().p1Exemplo" [ngModel]="nome()" (ngModelChange)="nome.set($event)">
+            </div>
+          }
+          @case (2) {
+            <div class="passo animate__animated" [class.animate__fadeInRight]="!voltando()" [class.animate__fadeInLeft]="voltando()">
+              <label class="unida-titulo" for="telefone">{{ t().p2Titulo }}</label>
+              <input id="telefone" type="tel" inputmode="numeric" autocomplete="tel-national" class="unida-campo campo-telefone"
+                placeholder="(__) _____-____" [value]="telefone()" (input)="digitarTelefone($event)">
+              <p class="unida-ajuda">{{ t().p2Ajuda }}</p>
+            </div>
+          }
+          @case (3) {
+            <div class="passo animate__animated" [class.animate__fadeInRight]="!voltando()" [class.animate__fadeInLeft]="voltando()">
+              <h2 class="unida-titulo">{{ t().p3Titulo }}</h2>
+              <div class="escolhas">
+                <button type="button" class="escolha" [class.escolha--ativa]="primeiraVez() === 'primeira_vez'" (click)="escolherPrimeiraVez('primeira_vez')">
+                  <i class="bi bi-stars"></i> {{ t().primeiraVez }}
+                </button>
+                <button type="button" class="escolha" [class.escolha--ativa]="primeiraVez() === 'ja_veio'" (click)="escolherPrimeiraVez('ja_veio')">
+                  <i class="bi bi-arrow-repeat"></i> {{ t().jaVeio }}
+                </button>
+                <button type="button" class="escolha" [class.escolha--ativa]="primeiraVez() === 'membro'" (click)="escolherPrimeiraVez('membro')">
+                  <i class="bi bi-house-heart-fill"></i> {{ t().membro }}
+                </button>
+              </div>
+            </div>
+          }
+          @case (4) {
+            <div class="passo animate__animated" [class.animate__fadeInRight]="!voltando()" [class.animate__fadeInLeft]="voltando()">
+              <h2 class="unida-titulo">{{ t().p4Titulo }}</h2>
+              <p class="unida-subtitulo">{{ t().p4Subtitulo }}</p>
+
+              <span class="unida-rotulo">{{ t().aniversario }}</span>
+              <div class="aniversario">
+                <select class="unida-campo" name="dia" [attr.aria-label]="t().dia" [ngModel]="aniversarioDia()" (ngModelChange)="aniversarioDia.set($event)">
+                  <option [ngValue]="null">{{ t().dia }}</option>
+                  @for (dia of dias; track dia) {
+                    <option [ngValue]="dia">{{ dia }}</option>
+                  }
+                </select>
+                <select class="unida-campo" name="mes" [attr.aria-label]="t().mes" [ngModel]="aniversarioMes()" (ngModelChange)="aniversarioMes.set($event)">
+                  <option [ngValue]="null">{{ t().mes }}</option>
+                  @for (mes of t().meses; track $index) {
+                    <option [ngValue]="$index + 1">{{ mes }}</option>
+                  }
+                </select>
+              </div>
+              @if (!aniversarioValido()) {
+                <p class="unida-ajuda unida-ajuda--erro">{{ t().aniversarioIncompleto }}</p>
+              }
+
+              <span class="unida-rotulo rotulo-espacado">{{ t().comoConheceu }}</span>
+              <div class="chips">
+                @for (opcao of opcoesComoConheceu; track opcao.valor) {
+                  <button type="button" class="chip" [class.chip--ativo]="comoConheceu() === opcao.valor"
+                    [attr.aria-pressed]="comoConheceu() === opcao.valor" (click)="escolherComoConheceu(opcao.valor)">
+                    <i class="bi {{ opcao.icone }}"></i> {{ idiomaEN() ? opcao.en : opcao.pt }}
+                  </button>
+                }
+              </div>
+
+              <label class="unida-rotulo rotulo-espacado" for="comoConheceuTexto">{{ t().contarMais }}</label>
+              <textarea id="comoConheceuTexto" name="comoConheceuTexto" class="unida-campo" rows="2" maxlength="150"
+                [placeholder]="t().contarMaisExemplo" [ngModel]="comoConheceuTexto()" (ngModelChange)="comoConheceuTexto.set($event)"></textarea>
+              <p class="unida-ajuda contador">{{ comoConheceuTexto().length }}/150</p>
+            </div>
+          }
+          @case (5) {
+            <div class="passo animate__animated" [class.animate__fadeInRight]="!voltando()" [class.animate__fadeInLeft]="voltando()">
+              <h2 class="unida-titulo">{{ t().p5Titulo }}</h2>
+              <p class="unida-subtitulo">{{ t().p5Subtitulo }}</p>
+
+              <label class="receber" [class.receber--ativo]="querProgramacao()">
+                <input type="checkbox" name="querProgramacao" [ngModel]="querProgramacao()" (ngModelChange)="querProgramacao.set($event)">
+                <i class="bi bi-calendar-event"></i>
+                <span><strong>{{ t().programacao }}</strong><small>{{ t().programacaoDescricao }}</small></span>
+              </label>
+              <label class="receber" [class.receber--ativo]="querDevocional()">
+                <input type="checkbox" name="querDevocional" [ngModel]="querDevocional()" (ngModelChange)="querDevocional.set($event)">
+                <i class="bi bi-book-half"></i>
+                <span><strong>{{ t().devocional }}</strong><small>{{ t().devocionalDescricao }}</small></span>
+              </label>
+
+              <label class="aceite">
+                <input type="checkbox" name="aceite" [ngModel]="aceite()" (ngModelChange)="aceite.set($event)">
+                <span>{{ t().aceite }} <a routerLink="/privacidade" target="_blank">{{ t().politica }}</a>.</span>
+              </label>
+
+              @if (config()?.turnstileSiteKey; as chave) {
+                <app-turnstile [siteKey]="chave" [idiomaEN]="idiomaEN()" (token)="turnstileToken.set($event)" />
+              }
+            </div>
+          }
+        }
+
+        <div class="acoes">
+          @if (passo() !== 3) {
+            <button type="submit" class="unida-botao" [disabled]="!podeAvancar() || enviando()">
+              @if (passo() === totalPassos) {
+                <i class="bi bi-check-lg"></i> {{ enviando() ? t().enviando : t().concluir }}
+              } @else {
+                {{ t().continuar }} <i class="bi bi-arrow-right"></i>
+              }
+            </button>
+          }
+          @if (passo() > 1) {
+            <button type="button" class="unida-link-simples" (click)="voltar()">
+              <i class="bi bi-arrow-left"></i> {{ t().voltar }}
+            </button>
+          }
+        </div>
+      </form>
+    }
+
+    <div class="rodape">
+      <a routerLink="/privacidade">{{ t().politica }}</a>
+      <a routerLink="/descadastrar">{{ t().naoQueroReceber }}</a>
+    </div>
+  </div>
+</section>

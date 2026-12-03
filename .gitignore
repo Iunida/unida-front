@@ -40,3 +40,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Configuração da API com senhas reais (fica só no servidor)
+/api/app/config.php
+
+# Pacote montado para subir na Hostnet (tem o config.php com as senhas)
+/publicar/

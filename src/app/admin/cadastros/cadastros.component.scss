@@ -1,0 +1,171 @@
+@import "./../../styles/variables.scss";
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+
+  &__item {
+    background: $cor-branca;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+
+    strong {
+      display: block;
+      font-size: 1.6rem;
+      color: #222;
+    }
+
+    span {
+      color: #777;
+      font-size: .9rem;
+    }
+
+    &--destaque strong {
+      color: $cor-destaque;
+    }
+  }
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tabela {
+  background: $cor-branca;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+
+  th {
+    font-size: .8rem;
+    text-transform: uppercase;
+    color: #888;
+    white-space: nowrap;
+  }
+}
+
+.linha--destaque > td {
+  background: rgba($cor-destaque, .05);
+}
+
+.linha--descadastrada > td {
+  opacity: .6;
+}
+
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0;
+}
+
+.selo {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: .72rem;
+  font-weight: bold;
+  color: #555;
+  background: #eee;
+
+  &--destaque {
+    color: $cor-branca;
+    background: $cor-degrade;
+  }
+
+  &--cinza {
+    color: #666;
+  }
+}
+
+.detalhe {
+  display: block;
+  color: #888;
+}
+
+.detalhe-inline {
+  color: #888;
+}
+
+.whatsapp {
+  color: #1a7f45;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.recebe {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: .85rem;
+  white-space: nowrap;
+}
+
+.acoes {
+  text-align: right;
+}
+
+.vazio {
+  text-align: center;
+  color: #888;
+  padding: 48px 0;
+}
+
+// No celular cada cadastro vira um cartão, com o nome da coluna ao lado do valor.
+@media screen and (max-width: $bp-menu) {
+  .resumo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filtros {
+    grid-template-columns: 1fr 1fr;
+
+    &__busca {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .tabela {
+    background: none;
+    box-shadow: none;
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: block;
+      background: $cor-branca;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      padding: 8px 4px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+    }
+
+    td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: none;
+      text-align: right;
+
+      &[data-rotulo="Nome"] {
+        display: block;
+        text-align: left;
+      }
+
+      &[data-rotulo]:not([data-rotulo="Nome"])::before {
+        content: attr(data-rotulo);
+        font-weight: 600;
+        color: #888;
+        text-align: left;
+      }
+    }
+  }
+}

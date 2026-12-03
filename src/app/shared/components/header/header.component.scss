@@ -49,6 +49,32 @@ header {
   }
 }
 
+// No desktop o "Entrar" é só o ícone, para não apertar o menu; no celular ganha o texto.
+.desktop_menu ul li.menu-entrar a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  &::before {
+    display: none;
+  }
+  i {
+    font-size: 24px;
+    line-height: 1;
+    transition: opacity 0.2s;
+  }
+  &:hover i {
+    opacity: 0.8;
+  }
+}
+.menu-entrar__texto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .menu-icon {
   display: none;
 }
@@ -120,5 +146,12 @@ header {
   .mobile_menu {
     right: 0;
     transition: 0.4s ease-in-out;
+  }
+  .menu-entrar__texto {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
   }
 }

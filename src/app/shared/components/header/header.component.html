@@ -35,6 +35,13 @@
                     <li routerLink="/contato" (click)="closeMenu()" class="animate__animated animate__fadeInRight animate__delay-1s">
                       <a>{{ idiomaEN() ? 'Contact Us' : 'Contato' }}</a>
                     </li>
+                    <li routerLink="/admin" (click)="closeMenu()" class="menu-entrar animate__animated animate__fadeInRight animate__delay-1s"
+                      [title]="idiomaEN() ? 'Sign in' : 'Entrar'">
+                      <a>
+                        <i class="bi bi-person-circle" aria-hidden="true"></i>
+                        <span class="menu-entrar__texto">{{ idiomaEN() ? 'Sign in' : 'Entrar' }}</span>
+                      </a>
+                    </li>
                 </ul>
             </div>
         </div>

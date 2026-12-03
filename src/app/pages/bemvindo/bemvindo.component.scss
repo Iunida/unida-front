@@ -1,0 +1,282 @@
+@import "./../../styles/variables.scss";
+
+// Bolinhas dos passos ligadas por uma linha que vai enchendo.
+.passos {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 6px 10px;
+
+  &__trilho {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: 50%;
+    height: 4px;
+    transform: translateY(-50%);
+    background: #eee;
+    border-radius: 4px;
+  }
+
+  &__progresso {
+    height: 100%;
+    background: $cor-degrade;
+    border-radius: 4px;
+    transition: width .5s ease;
+  }
+
+  &__bolinha {
+    position: relative;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    background: $cor-branca;
+    color: #aaa;
+    border: 3px solid #eee;
+    transition: all .4s;
+
+    &--feita {
+      background: $cor-degrade;
+      border-color: transparent;
+      color: $cor-branca;
+    }
+
+    &--atual {
+      border-color: $cor-destaque;
+      color: $cor-destaque;
+      transform: scale(1.15);
+      box-shadow: 0 0 0 6px rgba($cor-destaque, .12);
+    }
+  }
+
+  &__texto {
+    text-align: center;
+    font-size: .85rem;
+    font-weight: bold;
+    color: $cor-destaque;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: 24px;
+  }
+}
+
+.passo {
+  --animate-duration: .45s;
+}
+
+.campo-telefone {
+  font-size: 1.4rem;
+  letter-spacing: .03em;
+  text-align: center;
+}
+
+.escolhas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.escolha {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 20px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: left;
+  color: #333;
+  background: $cor-branca;
+  border: 2px solid #e5e5e5;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all .2s;
+
+  i {
+    font-size: 1.4rem;
+    color: $cor-destaque !important;
+  }
+
+  &--ativa {
+    border-color: $cor-destaque;
+    background: rgba($cor-destaque, .06);
+  }
+}
+
+.aniversario {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+}
+
+.rotulo-espacado {
+  margin-top: 22px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  color: #444;
+  background: $cor-branca;
+  border: 2px solid #e5e5e5;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all .2s;
+
+  &--ativo {
+    color: $cor-branca;
+    background: $cor-degrade;
+    border-color: transparent;
+  }
+}
+
+.contador {
+  text-align: right;
+}
+
+.receber {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 2px solid #e5e5e5;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all .2s;
+
+  input {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    accent-color: $cor-destaque;
+  }
+
+  > i {
+    font-size: 1.5rem;
+    color: $cor-destaque !important;
+  }
+
+  span {
+    display: flex;
+    flex-direction: column;
+  }
+
+  small {
+    color: #777;
+  }
+
+  &--ativo {
+    border-color: $cor-destaque;
+    background: rgba($cor-destaque, .06);
+  }
+}
+
+.aceite {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: .92rem;
+  color: #444;
+  cursor: pointer;
+
+  input {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    accent-color: $cor-destaque;
+  }
+
+  a {
+    color: $cor-destaque;
+  }
+}
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 26px;
+}
+
+.final,
+.de-novo {
+  text-align: center;
+
+  &__icone {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    color: $cor-branca;
+    background: $cor-degrade;
+  }
+
+  &__botao {
+    margin-top: 12px;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 18px;
+    margin-top: 22px;
+
+    a {
+      color: $cor-destaque;
+      font-weight: 600;
+    }
+  }
+}
+
+.de-novo .final__icone {
+  margin-top: 8px;
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+  font-size: .85rem;
+
+  a {
+    color: #888;
+  }
+}
+
+// Fora da tela (não usar display:none: alguns robôs pulam campo escondido assim).
+.campo-robo {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

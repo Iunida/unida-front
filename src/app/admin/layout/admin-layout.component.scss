@@ -1,0 +1,89 @@
+@import "./../../styles/variables.scss";
+
+.admin {
+  min-height: 100vh;
+  background: $cor-fundo-claro;
+}
+
+.admin-topo {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: $cor-degrade;
+  color: $cor-branca;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+
+  &__conteudo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+  }
+
+  &__marca img {
+    height: 40px;
+  }
+
+  &__menu {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      color: $cor-branca;
+      text-decoration: none;
+      font-weight: 600;
+
+      &.ativo {
+        background: rgba(255, 255, 255, .22);
+      }
+    }
+  }
+
+  &__usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      color: $cor-branca;
+      background: rgba(0, 0, 0, .15);
+      border: none;
+      border-radius: 10px;
+    }
+  }
+}
+
+.admin-conteudo {
+  padding-top: 24px;
+  padding-bottom: 60px;
+}
+
+// No celular os menus ficam só com ícone para caber tudo numa linha.
+@media screen and (max-width: $bp-mobile) {
+  .admin-topo {
+    &__marca img {
+      height: 32px;
+    }
+
+    &__menu a span,
+    &__usuario button span,
+    &__nome {
+      display: none;
+    }
+
+    &__menu a {
+      font-size: 1.2rem;
+      padding: 8px 12px;
+    }
+  }
+}

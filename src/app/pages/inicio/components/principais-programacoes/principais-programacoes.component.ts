@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, OnInit, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { SlickCarouselModule } from 'ngx-slick-carousel';
 import { ProgramacaoService, ItemProgramacao } from '../../../../shared/services/programacao.service';
@@ -11,13 +11,17 @@ import { ProgramacaoService, ItemProgramacao } from '../../../../shared/services
   templateUrl: './principais-programacoes.component.html',
   styleUrl: './principais-programacoes.component.scss'
 })
-export class PrincipaisProgramacoesComponent {
+export class PrincipaisProgramacoesComponent implements OnInit {
   @Input() idiomaEN: boolean = false;
 
   private programacaoService = inject(ProgramacaoService);
   private router = inject(Router);
-  programacoes: ItemProgramacao[] = this.programacaoService.getProgramacoes();
+  programacoes = this.programacaoService.getProgramacoes();
   proximoEvento = this.programacaoService.getProximoEvento();
+
+  ngOnInit(): void {
+    this.programacaoService.carregar();
+  }
 
   slideConfig = {
     slidesToShow: 4,
@@ -41,7 +45,7 @@ export class PrincipaisProgramacoesComponent {
   }
 
   get totalEventosLabel(): string {
-    const n = this.programacoes.length;
+    const n = this.programacoes().length;
     return this.idiomaEN
       ? `${n} event${n === 1 ? '' : 's'} this month`
       : `${n} evento${n === 1 ? '' : 's'} neste mês`;

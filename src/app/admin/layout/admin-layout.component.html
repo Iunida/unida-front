@@ -1,0 +1,23 @@
+<div class="admin">
+  <header class="admin-topo">
+    <div class="container admin-topo__conteudo">
+      <a routerLink="/" class="admin-topo__marca" title="Ir para o site">
+        <img src="assets/logo.png" alt="Igreja Unida">
+      </a>
+
+      <nav class="admin-topo__menu">
+        <a routerLink="cadastros" routerLinkActive="ativo"><i class="bi bi-people-fill"></i><span>Cadastros</span></a>
+        <a routerLink="programacao" routerLinkActive="ativo"><i class="bi bi-calendar-event"></i><span>Programação</span></a>
+      </nav>
+
+      <div class="admin-topo__usuario">
+        <span class="admin-topo__nome">{{ usuario()?.nome }}</span>
+        <button type="button" (click)="sair()" title="Sair"><i class="bi bi-box-arrow-right"></i><span>Sair</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-conteudo">
+    <router-outlet />
+  </main>
+</div>

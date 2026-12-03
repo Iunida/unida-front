@@ -1,0 +1,43 @@
+<section class="unida-pagina">
+  <div class="unida-cartao">
+    <img src="assets/logo_unida.png" class="unida-logo" alt="Igreja Unida Vila Carrão">
+    <h1 class="unida-titulo">Primeiro acesso</h1>
+
+    @if (disponivel() === false) {
+      <p class="unida-subtitulo">O primeiro acesso já foi feito. Entre com seu WhatsApp e senha.</p>
+      <a class="unida-botao" routerLink="/admin/entrar">Ir para o login</a>
+    } @else {
+      <p class="unida-subtitulo">Crie o primeiro admin da área da equipe. Depois, os outros admins são criados pela tela de cadastros.</p>
+
+      <form (ngSubmit)="enviar()" novalidate>
+        <label class="unida-rotulo" for="chave">Chave de instalação</label>
+        <input id="chave" name="chave" type="password" class="unida-campo" autocomplete="off"
+          [ngModel]="chave()" (ngModelChange)="chave.set($event)">
+        <p class="unida-ajuda">Está no arquivo config.php do servidor, no campo "chave_instalacao".</p>
+
+        <label class="unida-rotulo mt-3" for="nome">Seu nome</label>
+        <input id="nome" name="nome" class="unida-campo" maxlength="60" autocomplete="name"
+          [ngModel]="nome()" (ngModelChange)="nome.set($event)">
+
+        <label class="unida-rotulo mt-3" for="telefone">Seu WhatsApp</label>
+        <input id="telefone" type="tel" inputmode="numeric" autocomplete="username" class="unida-campo"
+          placeholder="(__) _____-____" [value]="telefone()" (input)="digitarTelefone($event)">
+
+        <label class="unida-rotulo mt-3" for="senha">Senha (mínimo 8 caracteres)</label>
+        <input id="senha" name="senha" type="password" class="unida-campo" autocomplete="new-password" maxlength="64"
+          [ngModel]="senha()" (ngModelChange)="senha.set($event)">
+
+        <label class="unida-rotulo mt-3" for="confirmacao">Repita a senha</label>
+        <input id="confirmacao" name="confirmacao" type="password" class="unida-campo" autocomplete="new-password" maxlength="64"
+          [ngModel]="confirmacao()" (ngModelChange)="confirmacao.set($event)">
+        @if (senhasDiferentes()) {
+          <p class="unida-ajuda unida-ajuda--erro">As senhas não são iguais.</p>
+        }
+
+        <button type="submit" class="unida-botao mt-4" [disabled]="!podeEnviar() || enviando()">
+          {{ enviando() ? 'Criando...' : 'Criar admin' }}
+        </button>
+      </form>
+    }
+  </div>
+</section>

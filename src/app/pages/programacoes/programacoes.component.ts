@@ -15,11 +15,12 @@ export class ProgramacoesComponent implements OnInit {
   private programacaoService = inject(ProgramacaoService);
   private router = inject(Router);
   idiomaEN: any;
-  programacoes: ItemProgramacao[] = this.programacaoService.getProgramacoes();
+  programacoes = this.programacaoService.getProgramacoes();
   proximoEvento = this.programacaoService.getProximoEvento();
 
   ngOnInit(): void {
     this.idiomaEN = this.dadosService.getIdioma();
+    this.programacaoService.carregar();
   }
 
   get mesAtual(): string {
@@ -28,7 +29,7 @@ export class ProgramacoesComponent implements OnInit {
   }
 
   get totalEventosLabel(): string {
-    const n = this.programacoes.length;
+    const n = this.programacoes().length;
     return this.idiomaEN()
       ? `${n} event${n === 1 ? '' : 's'} this month`
       : `${n} evento${n === 1 ? '' : 's'} neste mês`;

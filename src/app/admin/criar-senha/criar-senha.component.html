@@ -1,0 +1,34 @@
+<section class="unida-pagina">
+  <div class="unida-cartao">
+    <img src="assets/logo_unida.png" class="unida-logo" alt="Igreja Unida Vila Carrão">
+
+    @if (concluido()) {
+      <h1 class="unida-titulo">Senha criada!</h1>
+      <p class="unida-subtitulo">Agora é só entrar com o seu WhatsApp e a senha nova.</p>
+      <a class="unida-botao" routerLink="/admin/entrar">Entrar</a>
+    } @else if (!token) {
+      <h1 class="unida-titulo">Link incompleto</h1>
+      <p class="unida-subtitulo">Abra o link exatamente como você recebeu, ou peça um novo para quem te tornou admin.</p>
+    } @else {
+      <h1 class="unida-titulo">Crie sua senha</h1>
+      <p class="unida-subtitulo">Você agora faz parte da equipe que cuida do site. Este link vale uma vez só.</p>
+
+      <form (ngSubmit)="enviar()" novalidate>
+        <label class="unida-rotulo" for="senha">Senha (mínimo 8 caracteres)</label>
+        <input id="senha" name="senha" type="password" class="unida-campo" autocomplete="new-password" maxlength="64"
+          [ngModel]="senha()" (ngModelChange)="senha.set($event)">
+
+        <label class="unida-rotulo mt-3" for="confirmacao">Repita a senha</label>
+        <input id="confirmacao" name="confirmacao" type="password" class="unida-campo" autocomplete="new-password" maxlength="64"
+          [ngModel]="confirmacao()" (ngModelChange)="confirmacao.set($event)">
+        @if (senhasDiferentes()) {
+          <p class="unida-ajuda unida-ajuda--erro">As senhas não são iguais.</p>
+        }
+
+        <button type="submit" class="unida-botao mt-4" [disabled]="!podeEnviar() || enviando()">
+          {{ enviando() ? 'Salvando...' : 'Salvar senha' }}
+        </button>
+      </form>
+    }
+  </div>
+</section>

@@ -1,0 +1,134 @@
+<div class="admin-cabecalho">
+  <div>
+    <h1>Programação</h1>
+    <p>Os eventos aparecem sozinhos no site, no mês de cada um.</p>
+  </div>
+  <button type="button" class="unida-botao unida-botao--compacto" (click)="novo()">
+    <i class="bi bi-plus-lg"></i> Novo evento
+  </button>
+</div>
+
+@if (carregando()) {
+  <p class="vazio">Carregando...</p>
+} @else {
+  @for (grupo of proximos(); track grupo.mes) {
+    <h2 class="mes">{{ grupo.mes }}</h2>
+    <div class="eventos">
+      @for (evento of grupo.eventos; track evento.id) {
+        <div class="evento">
+          <div class="evento__icone"><i class="bi {{ evento.icone }}"></i></div>
+          <div class="evento__info">
+            <span class="evento__horario">{{ evento.horarioPt }}</span>
+            <strong>{{ evento.tituloPt }}</strong>
+            @if (evento.lembrarVespera) {
+              <span class="evento__lembrete"><i class="bi bi-bell-fill"></i> Lembrete na véspera</span>
+            }
+          </div>
+          <div class="evento__acoes">
+            <button type="button" class="btn btn-sm btn-outline-secondary" title="Editar" (click)="editar(evento)">
+              <i class="bi bi-pencil-fill"></i><span class="visually-hidden">Editar</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-danger" title="Excluir" (click)="remover(evento)">
+              <i class="bi bi-trash3"></i><span class="visually-hidden">Excluir</span>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  } @empty {
+    <p class="vazio">Nenhum evento daqui para frente. Clique em "Novo evento" para cadastrar.</p>
+  }
+
+  @if (passados().length) {
+    <button type="button" class="btn btn-link px-0 mt-3" (click)="mostrarPassados.set(!mostrarPassados())">
+      {{ mostrarPassados() ? 'Esconder' : 'Ver' }} eventos que já passaram ({{ passados().length }})
+    </button>
+    @if (mostrarPassados()) {
+      <div class="eventos eventos--passados">
+        @for (evento of passados(); track evento.id) {
+          <div class="evento">
+            <div class="evento__icone"><i class="bi {{ evento.icone }}"></i></div>
+            <div class="evento__info">
+              <span class="evento__horario">{{ evento.horarioPt }}</span>
+              <strong>{{ evento.tituloPt }}</strong>
+            </div>
+            <div class="evento__acoes">
+              <button type="button" class="btn btn-sm btn-outline-danger" title="Excluir" (click)="remover(evento)">
+                <i class="bi bi-trash3"></i><span class="visually-hidden">Excluir</span>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+}
+
+@if (formAberto()) {
+  <div class="modal-unida">
+    <div class="modal-unida__caixa" role="dialog" aria-modal="true">
+      <h2>{{ editandoId() ? 'Editar evento' : 'Novo evento' }}</h2>
+
+      <form (ngSubmit)="salvar()" novalidate>
+        <label class="form-label" for="tituloPt">Nome do evento</label>
+        <input id="tituloPt" name="tituloPt" class="form-control" maxlength="120" placeholder="Ex.: Santa Ceia" [(ngModel)]="form.tituloPt">
+
+        <div class="row g-2 mt-1">
+          <div class="col-7">
+            <label class="form-label" for="data">Data</label>
+            <input id="data" name="data" type="date" class="form-control" [(ngModel)]="form.data">
+          </div>
+          <div class="col-5">
+            <label class="form-label" for="hora">Horário</label>
+            <input id="hora" name="hora" type="time" class="form-control" [(ngModel)]="form.hora" [disabled]="form.diaInteiro">
+          </div>
+        </div>
+        <div class="form-check mt-2">
+          <input id="diaInteiro" name="diaInteiro" type="checkbox" class="form-check-input" [(ngModel)]="form.diaInteiro">
+          <label class="form-check-label" for="diaInteiro">Dia inteiro (o site mostra sem horário)</label>
+        </div>
+        @if (previaHorario()) {
+          <p class="previa">No site vai aparecer: <strong>{{ previaHorario() }}</strong></p>
+        }
+
+        <span class="form-label d-block mt-3">Ícone</span>
+        <div class="icones">
+          @for (icone of icones; track icone.classe) {
+            <button type="button" class="icone" [class.icone--ativo]="form.icone === icone.classe"
+              [title]="icone.rotulo" [attr.aria-label]="icone.rotulo" [attr.aria-pressed]="form.icone === icone.classe"
+              (click)="form.icone = icone.classe">
+              <i class="bi {{ icone.classe }}"></i>
+            </button>
+          }
+        </div>
+
+        <label class="form-label mt-3" for="tituloEn">Nome em inglês (opcional)</label>
+        <input id="tituloEn" name="tituloEn" class="form-control" maxlength="120"
+          placeholder="Se ficar vazio, o site usa o nome em português" [(ngModel)]="form.tituloEn">
+
+        <label class="form-label mt-3" for="link">Ao clicar no evento, abrir a página (opcional)</label>
+        <select id="link" name="link" class="form-select" [(ngModel)]="form.link">
+          @for (pagina of paginas; track pagina.valor) {
+            <option [value]="pagina.valor">{{ pagina.rotulo }}</option>
+          }
+        </select>
+
+        <div class="form-check mt-3">
+          <input id="lembrarVespera" name="lembrarVespera" type="checkbox" class="form-check-input" [(ngModel)]="form.lembrarVespera">
+          <label class="form-check-label" for="lembrarVespera">Mandar lembrete no WhatsApp na véspera</label>
+        </div>
+        <p class="unida-ajuda">
+          Começa a valer quando o envio pelo WhatsApp for ligado. Hoje seriam {{ destinatarios() }} pessoas,
+          cerca de {{ custoLembrete() }} por lembrete.
+        </p>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="fechar()">Cancelar</button>
+          <button type="submit" class="unida-botao unida-botao--compacto" [disabled]="!podeSalvar() || salvando()">
+            {{ salvando() ? 'Salvando...' : 'Salvar' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

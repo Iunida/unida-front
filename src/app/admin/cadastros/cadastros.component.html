@@ -1,0 +1,151 @@
+<div class="admin-cabecalho">
+  <div>
+    <h1>Cadastros</h1>
+    <p>Quem se cadastrou pelo QR Code ou pelo link do site.</p>
+  </div>
+  <button type="button" class="unida-botao unida-botao--compacto" [disabled]="!contatosParaBaixar().length" (click)="baixarContatos()"
+    title="Gera um arquivo .vcf para importar na agenda do celular">
+    <i class="bi bi-download"></i> Baixar contatos ({{ contatosParaBaixar().length }})
+  </button>
+</div>
+
+<div class="resumo">
+  <div class="resumo__item"><strong>{{ resumo().total }}</strong><span>cadastros</span></div>
+  <div class="resumo__item"><strong>{{ resumo().visitantes }}</strong><span>visitantes</span></div>
+  <div class="resumo__item"><strong>{{ resumo().membros }}</strong><span>membros</span></div>
+  <div class="resumo__item resumo__item--destaque"><strong>{{ resumo().destaque }}</strong><span>na 2ª ou 3ª visita</span></div>
+</div>
+
+<div class="filtros">
+  <input type="search" class="form-control filtros__busca" placeholder="Buscar por nome ou WhatsApp" aria-label="Buscar"
+    [ngModel]="busca()" (ngModelChange)="busca.set($event)">
+  <select class="form-select" aria-label="Tipo" [ngModel]="filtroTipo()" (ngModelChange)="filtroTipo.set($event)">
+    <option value="todos">Visitantes e membros</option>
+    <option value="visitante">Só visitantes</option>
+    <option value="membro">Só membros</option>
+  </select>
+  <select class="form-select" aria-label="Destaque" [ngModel]="filtroDestaque()" (ngModelChange)="filtroDestaque.set($event)">
+    <option value="todos">Qualquer visita</option>
+    <option value="segunda">Na 2ª visita</option>
+    <option value="terceira">Na 3ª visita</option>
+    <option value="ja_veio">Já tinham vindo antes</option>
+  </select>
+  <select class="form-select" aria-label="O que recebe" [ngModel]="filtroRecebe()" (ngModelChange)="filtroRecebe.set($event)">
+    <option value="todos">Recebe qualquer coisa</option>
+    <option value="programacao">Quer programação</option>
+    <option value="devocional">Quer devocional</option>
+  </select>
+  <select class="form-select" aria-label="Situação" [ngModel]="filtroSituacao()" (ngModelChange)="filtroSituacao.set($event)">
+    <option value="ativos">Ativos</option>
+    <option value="descadastrados">Pediram para não receber</option>
+    <option value="todos">Todos</option>
+  </select>
+</div>
+
+@if (carregando()) {
+  <p class="vazio">Carregando...</p>
+} @else if (!filtradas().length) {
+  <p class="vazio">Nenhum cadastro encontrado com esses filtros.</p>
+} @else {
+  <div class="tabela">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>WhatsApp</th>
+          <th>Tipo</th>
+          <th>Visitas</th>
+          <th>Recebe</th>
+          <th>Admin</th>
+          <th><span class="visually-hidden">Ações</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (pessoa of filtradas(); track pessoa.id) {
+          <tr [class.linha--destaque]="emDestaque(pessoa)" [class.linha--descadastrada]="pessoa.descadastrado">
+            <td data-rotulo="Nome">
+              <strong>{{ pessoa.nome }}</strong>
+              <div class="selos">
+                @for (selo of selos(pessoa); track selo.texto) {
+                  <span class="selo" [class.selo--destaque]="selo.destaque">{{ selo.texto }}</span>
+                }
+              </div>
+              <small class="detalhe">
+                Cadastro em {{ formatarData(pessoa.cadastradoEm) }}
+                @if (pessoa.aniversario) { · Aniversário {{ pessoa.aniversario }} }
+              </small>
+              @if (comoConheceu(pessoa)) {
+                <small class="detalhe">Conheceu: {{ comoConheceu(pessoa) }}</small>
+              }
+            </td>
+            <td data-rotulo="WhatsApp">
+              <a [href]="'https://wa.me/' + pessoa.whatsapp" target="_blank" rel="noopener" class="whatsapp">
+                <i class="bi bi-whatsapp"></i> {{ pessoa.telefone }}
+              </a>
+            </td>
+            <td data-rotulo="Tipo">
+              <select class="form-select form-select-sm" [attr.aria-label]="'Tipo de ' + pessoa.nome" [disabled]="processando() === pessoa.id"
+                [ngModel]="pessoa.tipo" (ngModelChange)="alterarTipo(pessoa, $event)">
+                <option value="visitante">Visitante</option>
+                <option value="membro">Membro</option>
+              </select>
+            </td>
+            <td data-rotulo="Visitas">
+              <div>
+                {{ pessoa.visitas }}
+                @if (pessoa.ultimaVisita) { <small class="detalhe-inline">(última {{ formatarData(pessoa.ultimaVisita) }})</small> }
+              </div>
+              @if (pessoa.tipo === 'visitante') {
+                <button type="button" class="btn btn-sm btn-outline-secondary mt-1" [disabled]="processando() === pessoa.id" (click)="registrarVisita(pessoa)">
+                  <i class="bi bi-plus-lg"></i> visita hoje
+                </button>
+              }
+            </td>
+            <td data-rotulo="Recebe">
+              @if (pessoa.descadastrado) {
+                <span class="selo selo--cinza">Pediu para não receber</span>
+              } @else {
+                @if (pessoa.querProgramacao) { <span class="recebe" title="Programação e avisos"><i class="bi bi-calendar-event"></i> Programação</span> }
+                @if (pessoa.querDevocional) { <span class="recebe" title="Devocional diário"><i class="bi bi-book-half"></i> Devocional</span> }
+                @if (!pessoa.querProgramacao && !pessoa.querDevocional) { <span class="detalhe-inline">Nada</span> }
+              }
+            </td>
+            <td data-rotulo="Admin">
+              <input type="checkbox" class="form-check-input" [checked]="pessoa.isAdmin"
+                [disabled]="pessoa.id === usuario()?.id || processando() === pessoa.id"
+                [attr.aria-label]="'Tornar ' + pessoa.nome + ' admin'" (change)="alternarAdmin(pessoa, $event)">
+              @if (pessoa.isAdmin && pessoa.id !== usuario()?.id) {
+                <button type="button" class="btn btn-link btn-sm p-0 ms-2" (click)="gerarNovoLink(pessoa)">novo link</button>
+              }
+            </td>
+            <td class="acoes">
+              <button type="button" class="btn btn-sm btn-outline-danger" title="Apagar cadastro"
+                [disabled]="pessoa.id === usuario()?.id || processando() === pessoa.id" (click)="remover(pessoa)">
+                <i class="bi bi-trash3"></i><span class="visually-hidden">Apagar cadastro</span>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+@if (linkSenha(); as dados) {
+  <div class="modal-unida" (click)="linkSenha.set(null)">
+    <div class="modal-unida__caixa" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <h2>Link de acesso de {{ dados.nome }}</h2>
+      <p>Mande este link para a pessoa criar a própria senha. Ele vale por 24 horas e só funciona uma vez.</p>
+      <input class="form-control" readonly aria-label="Link" [value]="dados.link">
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a class="btn btn-success" [href]="linkWhatsapp(dados)" target="_blank" rel="noopener">
+          <i class="bi bi-whatsapp"></i> Enviar pelo WhatsApp
+        </a>
+        <button type="button" class="btn btn-outline-secondary" (click)="copiarLink(dados.link)">
+          <i class="bi bi-clipboard"></i> Copiar link
+        </button>
+        <button type="button" class="btn btn-link ms-auto" (click)="linkSenha.set(null)">Fechar</button>
+      </div>
+    </div>
+  </div>
+}

@@ -45,5 +45,21 @@ export const routes: Routes = [
   {
     path: "programacoes",
     component: ProgramacoesComponent
+  },
+  {
+    path: "bemvindo",
+    loadComponent: () => import('./pages/bemvindo/bemvindo.component').then(m => m.BemvindoComponent)
+  },
+  {
+    path: "descadastrar",
+    loadComponent: () => import('./pages/descadastrar/descadastrar.component').then(m => m.DescadastrarComponent)
+  },
+  {
+    path: "privacidade",
+    loadComponent: () => import('./pages/privacidade/privacidade.component').then(m => m.PrivacidadeComponent)
+  },
+  {
+    path: "admin",
+    loadChildren: () => import('./admin/admin.routes').then(m => m.ADMIN_ROUTES)
   }
 ];

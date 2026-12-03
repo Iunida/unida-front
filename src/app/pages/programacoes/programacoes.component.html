@@ -5,8 +5,8 @@
   </div>
 
   <div class="timeline-programacao">
-    @for (item of programacoes; track item.tituloPt + item.horarioPt) {
-      <div class="timeline-item" [class.timeline-item--proximo]="item === proximoEvento">
+    @for (item of programacoes(); track item.tituloPt + item.horarioPt) {
+      <div class="timeline-item" [class.timeline-item--proximo]="item === proximoEvento()">
         <div class="timeline-item__icone"><i class="bi {{ item.icone }}"></i></div>
         <div
           class="timeline-item__conteudo"
@@ -18,7 +18,7 @@
         >
           <span class="timeline-item__horario">
             {{ idiomaEN() ? item.horarioEn : item.horarioPt }}
-            @if (item === proximoEvento) {
+            @if (item === proximoEvento()) {
               <span class="tag-proximo">{{ idiomaEN() ? 'Next up' : 'Próximo' }}</span>
             }
           </span>
@@ -31,6 +31,10 @@
           }
         </div>
       </div>
+    } @empty {
+      <p class="timeline-vazia">
+        {{ idiomaEN() ? 'The schedule for this month will be posted soon.' : 'A programação deste mês sai em breve.' }}
+      </p>
     }
   </div>
 </section>

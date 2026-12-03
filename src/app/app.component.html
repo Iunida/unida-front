@@ -1,5 +1,8 @@
-<app-header />
-<app-header-idioma-e-midia />
+@if (!areaAdmin()) {
+  <app-header />
+  <app-header-idioma-e-midia />
+}
 <router-outlet (activate)="onActivate()" />
-<app-footer/>
-
+@if (!areaAdmin()) {
+  <app-footer/>
+}

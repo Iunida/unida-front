@@ -1,0 +1,34 @@
+<section class="unida-pagina">
+  <div class="unida-cartao">
+    <img src="assets/logo_unida.png" class="unida-logo" alt="Igreja Unida Vila Carrão">
+    <h1 class="unida-titulo">Área da equipe</h1>
+    <p class="unida-subtitulo">Entre com o seu WhatsApp e a sua senha.</p>
+
+    <form (ngSubmit)="entrar()" novalidate>
+      <label class="unida-rotulo" for="telefone">WhatsApp</label>
+      <input id="telefone" type="tel" inputmode="numeric" autocomplete="username" class="unida-campo"
+        placeholder="(__) _____-____" [value]="telefone()" (input)="digitarTelefone($event)">
+
+      <label class="unida-rotulo mt-3" for="senha">Senha</label>
+      <div class="unida-senha">
+        <input id="senha" name="senha" class="unida-campo" autocomplete="current-password"
+          [type]="mostrarSenha() ? 'text' : 'password'" [ngModel]="senha()" (ngModelChange)="senha.set($event)">
+        <button type="button" class="unida-link-simples" (click)="mostrarSenha.set(!mostrarSenha())"
+          [attr.aria-label]="mostrarSenha() ? 'Esconder senha' : 'Mostrar senha'">
+          <i class="bi" [class.bi-eye-slash]="mostrarSenha()" [class.bi-eye]="!mostrarSenha()"></i>
+        </button>
+      </div>
+
+      <button type="submit" class="unida-botao mt-4" [disabled]="!podeEntrar() || enviando()">
+        <i class="bi bi-box-arrow-in-right"></i> {{ enviando() ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+
+    <div class="text-center mt-3">
+      @if (primeiroAcessoDisponivel()) {
+        <a class="unida-link-simples" routerLink="/admin/primeiro-acesso">Primeiro acesso</a>
+      }
+      <a class="unida-link-simples" routerLink="/">Voltar para o site</a>
+    </div>
+  </div>
+</section>

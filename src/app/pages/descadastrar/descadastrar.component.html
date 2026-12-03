@@ -1,0 +1,37 @@
+<section class="unida-pagina">
+  <div class="unida-cartao">
+    <img src="assets/logo_unida.png" class="unida-logo" alt="Igreja Unida Vila Carrão">
+
+    @if (resultado(); as resultado) {
+      <h1 class="unida-titulo">{{ t().pronto }}</h1>
+      <p class="unida-subtitulo">{{ resultado === 'apagado' ? t().apagado : t().descadastrado }}</p>
+      <a class="unida-botao unida-botao--secundario" routerLink="/">{{ t().voltarSite }}</a>
+    } @else {
+      <h1 class="unida-titulo">{{ t().titulo }}</h1>
+
+      @if (cadastroNoAparelho(); as cadastro) {
+        <p class="unida-subtitulo">{{ t().textoComCadastro(cadastro.nome.split(' ')[0]) }}</p>
+      } @else {
+        <p class="unida-subtitulo">{{ t().textoSemCadastro }}</p>
+        <input type="tel" inputmode="numeric" autocomplete="tel-national" class="unida-campo"
+          placeholder="(__) _____-____" aria-label="WhatsApp" [value]="telefone()" (input)="digitarTelefone($event)">
+      }
+
+      @if (config()?.turnstileSiteKey; as chave) {
+        <app-turnstile [siteKey]="chave" [idiomaEN]="idiomaEN()" (token)="turnstileToken.set($event)" />
+      }
+
+      <button type="button" class="unida-botao mt-3" [disabled]="!podeEnviar() || enviando()" (click)="pararMensagens()">
+        <i class="bi bi-bell-slash-fill"></i> {{ t().pararMensagens }}
+      </button>
+
+      @if (cadastroNoAparelho()) {
+        <button type="button" class="unida-botao unida-botao--secundario mt-3" [disabled]="enviando()" (click)="apagarDados()">
+          <i class="bi bi-trash3"></i> {{ t().apagarDados }}
+        </button>
+      } @else {
+        <p class="unida-ajuda text-center mt-3">{{ t().apagarSemCadastro }}</p>
+      }
+    }
+  </div>
+</section>

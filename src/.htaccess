@@ -2,6 +2,9 @@
   RewriteEngine On
   RewriteBase /
 
+  # A API (PHP) fica em /api e tem as próprias regras no .htaccess de lá.
+  RewriteRule ^api(/|$) - [L]
+
   # Serve arquivos e pastas reais normalmente (assets, css, js, imagens...)
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -10,4 +13,15 @@
   # Qualquer outra rota (ex: /programacoes, /quem-somos) cai no index.html
   # e o Angular Router assume a partir daí.
   RewriteRule ^ index.html [L]
+</IfModule>
+
+# "Salvar contato da igreja" abre direto na agenda do celular.
+AddType text/vcard .vcf
+
+# O index.html sempre é conferido de novo (pelo navegador e pelo cache da Hostnet), senão
+# uma publicação nova demora horas para aparecer. Os .js/.css têm nome novo a cada build.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>

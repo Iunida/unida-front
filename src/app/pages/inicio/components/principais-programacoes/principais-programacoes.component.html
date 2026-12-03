@@ -6,19 +6,20 @@
       <span class="avisos__contagem">{{ totalEventosLabel }}</span>
     </div>
 
-    <div class="avisos__lista">
+    <!-- O carrossel só nasce depois que a programação chega da API, senão o slick monta vazio. -->
+    <div class="avisos__lista" *ngIf="programacoes().length">
       <ngx-slick-carousel class="agenda-carousel" #agendaCarousel="slick-carousel" [config]="slideConfig">
-        <div ngxSlickItem class="agenda-slide" *ngFor="let item of programacoes">
+        <div ngxSlickItem class="agenda-slide" *ngFor="let item of programacoes()">
           <div
             class="agenda-card"
-            [class.agenda-card--proximo]="item === proximoEvento"
+            [class.agenda-card--proximo]="item === proximoEvento()"
             [class.agenda-card--clicavel]="item.link"
             [attr.role]="item.link ? 'link' : null"
             [attr.tabindex]="item.link ? 0 : null"
             (click)="abrirDetalhe(item)"
             (keyup.enter)="abrirDetalhe(item)"
           >
-            <span class="agenda-card__tag" *ngIf="item === proximoEvento">
+            <span class="agenda-card__tag" *ngIf="item === proximoEvento()">
               {{ idiomaEN ? 'Next up' : 'Próximo evento' }}
             </span>
             <div class="agenda-card__icone"><i class="bi {{ item.icone }}"></i></div>
